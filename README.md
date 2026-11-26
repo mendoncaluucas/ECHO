@@ -1,16 +1,20 @@
 # Echo
 
+[![CI](https://github.com/mendoncaluucas/ECHO/actions/workflows/ci.yml/badge.svg)](https://github.com/mendoncaluucas/ECHO/actions/workflows/ci.yml)
+
 > Transformamos silêncio em dado acionável.
 
 **Echo** é uma plataforma web de coleta de feedback via **QR Code** para restaurantes de alto fluxo. O cliente avalia a experiência direto da mesa — sem app e sem cadastro — e a gestão recebe as manifestações organizadas, em tempo real e prontas para virar decisão.
 
 Projeto desenvolvido no **PAC** do curso de Engenharia de Software do Centro Universitário Católica de Santa Catarina (Joinville), com estudo de caso no **Restaurante Sinuelo** (Araquari–SC).
 
+🔗 **No ar:** https://echo-ten-pied.vercel.app
+
 ---
 
 ## O problema
 
-Em restaurantes de alto fluxo, boa parte do feedback dos clientes se dissipa antes de chegar à gestão. Cerca de **96% dos clientes insatisfeitos simplesmente não voltam — e nunca dizem o porquê**. Os canais tradicionais falham:
+Em restaurantes de alto fluxo, boa parte do feedback dos clientes se dissipa antes de chegar à gestão. A maioria dos clientes insatisfeitos simplesmente não volta — e nunca diz o porquê. Os canais tradicionais falham:
 
 - **Caixinha de sugestões** — ignorada e raramente lida.
 - **Formulário em papel** — some, atrasa e ninguém tabula.
@@ -31,33 +35,36 @@ Resultado: a gestão decide no escuro, sem dado confiável e em tempo hábil de 
 ## Perfis de acesso
 
 - **Cliente** — QR Code → formulário por categoria → confirmação.
-- **Coordenador** — painel de ocorrências, status e notificações em tempo real.
-- **Gerente** — dashboard com KPIs, gráficos por setor e exportação PDF/CSV.
+- **Coordenador** — painel de ocorrências, status e notificações com contador no sino.
+- **Gerente** — dashboard com KPIs, gráficos por setor e exportação em CSV e PDF (pela impressão do navegador).
 - **Administrador** — usuários, QR Codes por área, auditoria e conformidade LGPD.
 
 ## Estrutura do projeto
 
 ```
 ECHO/
-├─ web/        # Protótipo de alta fidelidade (frontend) — React + Vite + TypeScript
-└─ (api/)      # Backend — a ser criado no PAC VI (Node.js + PostgreSQL)
+├─ api/        # Backend — Node.js + Express + Prisma + PostgreSQL
+├─ web/        # Frontend — React + Vite + TypeScript
+└─ docs/       # Contrato da API, modelo de dados, deploy e roadmap
 ```
 
 ## Tecnologias
 
-**Protótipo atual (`web/`)**
+**API (`api/`)**
+
+- **Node.js 22** + **Express 4** + **TypeScript**
+- **Prisma 5** sobre **PostgreSQL 16**, com 15 migrations
+- **JWT** para sessão e **RBAC** por papel; `helmet` nos cabeçalhos e `express-rate-limit` nos endpoints públicos
+- **Vitest** + **supertest**: 380 testes de integração contra banco real
+
+**Front (`web/`)**
 
 - **React 18** + **Vite 6** + **TypeScript**
 - **Tailwind CSS 4** e componentes **shadcn/ui** (Radix UI)
 - **React Router** para navegação e **Recharts** para os indicadores
+- **Vitest** + **Testing Library** em jsdom: 163 testes de componente
 
-**Evolução pretendida (PAC VI)**
-
-- **Backend:** Node.js — API REST/serviços
-- **Banco de dados:** PostgreSQL
-- **Segurança e conformidade:** autenticação por tokens (JWT), controle de acesso por papéis (RBAC), criptografia de dados sensíveis, validação de entradas e políticas de retenção — orientadas pelo **OWASP Top 10 (2021)** e pela **LGPD**.
-
-> O protótipo em `web/` é um **mock de alta fidelidade** já validado com o cliente: funcionalidades como autenticação efetiva, tempo real e leitura de QR Code estão representadas na interface, mas ainda não operam de ponta a ponta. Este repositório inicia a implementação funcional a partir dele.
+**Segurança e conformidade** — autenticação por tokens (JWT), controle de acesso por papéis (RBAC), limites de requisição por IP, log de auditoria, política de retenção de dados e página de privacidade, orientadas pelo **OWASP Top 10 (2021)** e pela **LGPD**.
 
 ## Como rodar
 
@@ -84,16 +91,26 @@ npm run dev
 
 ## Status
 
-🚧 **Em desenvolvimento** — protótipo de alta fidelidade concluído e validado com o Restaurante Sinuelo (junho/2026). Início da implementação funcional no PAC VI.
+✅ **Sistema funcional e publicado.** As 12 telas da gestão conversam com a API; nenhuma é mock. 13 grupos de endpoints, 543 casos de teste automatizados, CI verde em todo PR, deploy em Vercel + Render + Neon.
 
-## Roadmap
+> O ambiente publicado é a **vitrine da apresentação**, com dados de demonstração. Antes do uso real pelo Sinuelo faltam: trocar as senhas do seed, limpar os dados de demonstração, migrar o e-mail para o provedor do restaurante e validar os prazos de retenção. Ver [`docs/PROXIMOS-PASSOS.md`](docs/PROXIMOS-PASSOS.md).
 
-- [ ] Configuração do backend (`api/`), versionamento e integração com o `web/`
-- [ ] Plano de testes (unitários, integração e aceitação) desde o início
-- [ ] Fluxo do cliente: QR Code → formulário de feedback (ponta a ponta)
-- [ ] Autenticação e perfis de acesso (JWT + RBAC)
-- [ ] Painéis de Coordenador, Gerente e Administrador com dados reais
-- [ ] Ajustes mapeados na validação: identidade visual do Sinuelo, avaliação de múltiplas categorias, retorno ao cliente por e-mail, respostas prontas, ampliação de gráficos e múltiplos setores por usuário
+## Entregas do PAC VI
+
+- [x] **Backend, versionamento e integração com o front** — Express + Prisma, 15 migrations, CI no GitHub Actions (PRs #1–#13)
+- [x] **Plano de testes** — 380 testes de integração na API e 163 de componente no front
+- [x] **Fluxo do cliente ponta a ponta** — QR Code → formulário por categoria → confirmação
+- [x] **Autenticação e perfis de acesso** — JWT + RBAC, sessão com tempo configurável, troca de senha derrubando as outras sessões
+- [x] **Painéis com dados reais** — Coordenador, Gerente e Administrador; nenhuma tela mock
+- [x] **Ajustes da validação com o Sinuelo** — identidade visual, múltiplas categorias, retorno ao cliente por e-mail, respostas prontas, relatórios históricos e setor por usuário
+- [x] **Conformidade LGPD** — retenção com rotina diária, página de privacidade e atendimento a pedido do titular
+- [x] **Endurecimento de segurança** — limites por IP, cabeçalhos de segurança e invalidação de sessão
+
+45 PRs, todos com CI verde. O protótipo de alta fidelidade que deu origem à interface foi validado com o Restaurante Sinuelo em junho/2026, e cada ajuste pedido por eles virou entrega acima.
+
+## Licença
+
+Distribuído sob a licença do arquivo [`LICENSE`](LICENSE).
 
 ## Equipe
 
