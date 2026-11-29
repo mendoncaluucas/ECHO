@@ -1,0 +1,94 @@
+% ============================================================================
+% 2 DESCRIÇÃO DO PÚBLICO BENEFICIADO PELAS AÇÕES DE EXTENSÃO
+% Escrito a partir do que o repositório do projeto sustenta. Porte, número de
+% funcionários, nome do responsável, endereço e fluxo de clientes não constam
+% em nenhum arquivo do projeto e estão marcados como pendência.
+% ============================================================================
+
+\section{DESCRIÇÃO DO PÚBLICO BENEFICIADO PELAS AÇÕES DE EXTENSÃO}
+
+O público beneficiado pelo projeto se organiza em dois níveis. O beneficiário
+direto é o Restaurante Sinuelo, em Araquari, no norte de Santa Catarina: a
+gerência, que passa a dispor de dado organizado para decidir, e a equipe
+operacional, que recebe e trata as manifestações.
+
+O beneficiário indireto é o cliente que almoça ou janta no restaurante e que,
+até aqui, não tinha canal próprio para dizer o que achou.
+
+\pendente{Caracterizar o Sinuelo com os dados que só a equipe tem: razão
+social e nome fantasia, porte (ME, EPP ou médio), número de funcionários, tipo
+de serviço (self-service, à la carte, buffet), fluxo médio de clientes por dia
+e perfil predominante do público (trabalhadores da região, famílias, trânsito
+de rodovia). Onde o número exato não existir, descrever qualitativamente: é
+melhor escrever ``restaurante de pequeno porte, com movimento concentrado no
+almoço'' do que inventar uma cifra.}
+
+\pendente{Informar o endereço e o bairro do estabelecimento e caracterizar o
+entorno em uma frase. Araquari é a única localização registrada no projeto.}
+
+A plataforma foi desenhada para quatro perfis de uso, e eles descrevem com
+precisão quem é atingido pelas ações do projeto. O cliente entra sem senha e
+sem cadastro, apenas pelo QR Code da mesa, e só alcança o formulário de
+avaliação, a tela de confirmação e a página de privacidade.
+
+O coordenador recebe a fila de ocorrências e as notificações, e é quem
+registra a tratativa. O gerente acumula o que o coordenador vê e ganha o
+painel de indicadores, o registro histórico e os relatórios. O administrador
+responde pela configuração do sistema: usuários, áreas, QR Codes, prazos de
+retenção de dados e o log de atividades.
+
+\begin{quadro}
+\caption{Perfis de acesso da plataforma Echo e alcance de cada um}
+\label{quad:perfis}
+\centering
+\corpoquadro
+\begin{tabular}{|J{3.2cm}|J{3.3cm}|J{5.6cm}|}
+\hline
+\textbf{Perfil} & \textbf{Quem é no Sinuelo} & \textbf{O que alcança no sistema} \\
+\hline
+Cliente & Quem consome no restaurante & Formulário de avaliação pelo QR Code,
+confirmação de envio e página de privacidade. Sem conta e sem senha. \\
+\hline
+Coordenador & Equipe de salão e supervisão de turno & Fila de ocorrências,
+detalhe e tratativa, notificações e troca da própria senha. \\
+\hline
+Gerente & Gerência do restaurante & O do coordenador, mais painel de
+indicadores, registro histórico e relatórios. \\
+\hline
+Administrador & Responsável pelo sistema & Tudo, mais usuários, áreas, QR
+Codes, configurações e log de atividades. \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores.}
+\end{quadro}
+
+O sistema foi modelado para um único estabelecimento cadastrado, decisão
+tomada em função do próprio caso: o identificador do restaurante é opcional
+nas rotas da interface justamente porque existe apenas o Sinuelo.
+
+As áreas criadas na base de demonstração reproduzem a geografia do salão, com
+``Mesa 12'' e ``Salão'', e as categorias avaliáveis cadastradas são três:
+higiene, atendimento e alimento.
+
+\pendente{Descrever como o público foi acessado: quem fez o contato inicial,
+em que data, quantas visitas presenciais houve, quantas pessoas do restaurante
+participaram de cada encontro e se há registro desses encontros (ata, fotos,
+mensagens, gravação). Informar também o nome e o cargo de quem acompanhou o
+projeto pelo lado do Sinuelo.}
+
+\pendente{Descrever o nível de maturidade digital da gestão antes do projeto:
+usavam planilha, caderno, algum sistema de gestão, nada? Esse ponto mede o
+alcance real da ação de extensão e não está registrado em nenhum arquivo do
+projeto.}
+
+No fechamento deste relatório, a plataforma estava publicada e acessível pela
+internet, com as telas ligadas à base de dados, como descreve a seção 4.3. O
+que ainda não se confirmou é a operação cotidiana no salão, com QR Codes
+afixados nas mesas e avaliações de clientes reais alimentando os painéis da
+gerência.
+
+\pendente{Informar se a plataforma passou a ser usada no salão do Sinuelo e,
+em caso afirmativo, desde quando, quantos QR Codes foram afixados, por quantos
+dias e quantas avaliações reais entraram. Se ainda não foi usada em operação,
+dizer por quê. Esta informação define o que pode ser afirmado nas seções 5 e
+6.}

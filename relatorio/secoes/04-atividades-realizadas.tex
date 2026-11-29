@@ -1,0 +1,581 @@
+% ============================================================================
+% 4 DESCRIÇÃO DAS PRINCIPAIS ATIVIDADES REALIZADAS
+% Subcapítulos em correspondência direta com os objetivos específicos a), b) e
+% c) da seção 3.2. Todos os números deste capítulo foram contados no próprio
+% repositório do projeto, na branch main, no estado de 3 de novembro de 2026.
+% ============================================================================
+
+\section{DESCRIÇÃO DAS PRINCIPAIS ATIVIDADES REALIZADAS}
+
+Este capítulo acompanha a ordem dos objetivos específicos: a seção 4.1 trata
+do levantamento de requisitos e da validação do protótipo, a 4.2 da
+implementação da plataforma e a 4.3 da verificação de qualidade, da publicação
+e do tratamento de dados pessoais. O trabalho se estendeu de 17 de agosto a 3
+de novembro de 2026, em 78 dias de calendário, e deixou registro versionado:
+168 \textit{commits}, distribuídos em 45 solicitações de incorporação de
+código (\textit{pull requests}, daqui em diante PR), numeradas sem interrupção
+de \#1 a \#45.
+
+\subsection{LEVANTAMENTO DE REQUISITOS E VALIDAÇÃO DO PROTÓTIPO}
+
+O ponto de partida foi uma pergunta de produto, não de tecnologia: por que o
+feedback do cliente não chega à gerência de um restaurante de alto fluxo? Os
+quatro canais já disponíveis ao Sinuelo foram examinados um a um e descartados
+por razões distintas, o que delimitou o problema antes de qualquer linha de
+código. Sommerville (2018) trata esse exame do contexto de uso como parte do
+levantamento de requisitos, e não como etapa preliminar a ele.
+
+\pendente{Descrever o conteúdo das reuniões de levantamento: o que foi
+perguntado à gerência, que requisito saiu de cada resposta e como as respostas
+foram registradas. Datas, participantes e número de visitas vão na seção 2,
+que já os pede; aqui interessa o que se descobriu. O projeto guarda apenas a
+indicação de que o protótipo foi validado em junho de 2026.}
+
+Do levantamento saíram requisitos que condicionaram todo o resto. A avaliação
+precisava ser feita por categoria, e não por nota única, porque higiene,
+atendimento e alimento falham por motivos diferentes e exigem respostas
+diferentes. O preenchimento tinha de caber em menos de dois minutos, já que o
+cliente responde sentado à mesa, com o celular na mão e com o pedido a
+caminho. Nada de instalar aplicativo e nada de criar conta: o único ponto de
+entrada é o QR Code afixado na área.
+
+O anonimato recebeu tratamento particular. A manifestação é anônima por
+padrão, e nome e e-mail só são gravados quando o próprio cliente pede retorno.
+Essa escolha resolveu dois problemas ao mesmo tempo: eliminou o
+constrangimento que inviabiliza a pergunta do garçom e reduziu ao mínimo o
+volume de dado pessoal sob guarda do restaurante, antes mesmo de a
+conformidade legal entrar em discussão.
+
+Do lado da gestão, o levantamento apontou que uma única visão não bastaria.
+Quem atende o salão precisa da fila de ocorrências; quem gerencia precisa de
+série histórica e comparação entre setores; quem administra precisa cadastrar
+usuários, áreas e QR Codes sem depender da equipe de desenvolvimento. Daí os
+quatro perfis descritos no Quadro~\ref{quad:perfis}, que estruturaram
+simultaneamente o menu, a proteção de rotas e as permissões verificadas no
+servidor.
+
+Com os requisitos fechados, a equipe construiu um protótipo de alta fidelidade
+navegável, não um desenho estático. A interface foi montada em React com Vite
+e TypeScript, estilizada com Tailwind e composta a partir da biblioteca
+\textit{shadcn/ui}, que contribuiu com 46 componentes de base. Pressman e
+Maxim (2016) recomendam exatamente esse uso do protótipo: colocar o cliente
+diante de algo clicável para expor mal-entendidos de requisito enquanto
+corrigi-los ainda é barato.
+
+A identidade visual foi definida nessa etapa, em verde-petróleo, branco-gelo e
+âmbar, com a família tipográfica Manrope servida localmente, sem dependência
+de serviço externo de fontes.
+
+Manter a identidade própria do Echo, em vez de replicar a do Sinuelo, foi
+decisão tomada depois da validação, e contraria um dos pedidos do cliente; o
+motivo e a consequência estão registrados no Quadro~\ref{quad:validacao}.
+
+\figurapendente{Figura 1 -- Fluxo do cliente no protótipo validado}{Capturar
+as três etapas da tela do cliente (identificação da área pelo QR Code,
+avaliação por categoria e confirmação de envio) em largura de celular, 375
+px.}
+
+\figurapendente{Figura 2 -- Painel do gerente}{Capturar o painel de
+indicadores com os gráficos de nota por categoria e a distribuição por
+status.}
+
+A sessão de validação com o Restaurante Sinuelo ocorreu em junho de 2026 e
+produziu sete pedidos de ajuste. Cinco deles entraram na implementação como
+foram pedidos; um foi atendido de forma diferente e outro ficou declaradamente
+fora do escopo desta edição. O Quadro~\ref{quad:validacao} registra cada
+pedido e o que aconteceu com ele, inclusive onde a equipe decidiu contra o
+cliente.
+
+\begin{quadro}
+\caption{Pedidos do Restaurante Sinuelo na validação e situação no encerramento}
+\label{quad:validacao}
+\centering
+\corpoquadro
+\begin{tabular}{|J{3.6cm}|J{2.0cm}|J{6.4cm}|}
+\hline
+\textbf{Pedido do cliente} & \textbf{Situação} & \textbf{Como foi tratado} \\
+\hline
+Avaliação de múltiplas categorias & Atendido &
+Modelado como manifestação com uma nota por categoria, o que permite acrescentar
+categorias sem alterar o formulário. \\
+\hline
+Respostas prontas na tratativa & Atendido &
+Modelos de resposta cadastrados pelo administrador, com ativação e desativação
+(PR \#41, 25/10). \\
+\hline
+Retorno ao cliente por e-mail & Atendido em duas etapas &
+Primeiro o contato passou a aparecer no detalhe da ocorrência, para a equipe
+responder pelo próprio e-mail (PR \#24, 07/10); depois o envio passou a sair da
+própria plataforma (PR \#40, 25/10). \\
+\hline
+Notificações para a gestão & Atendido &
+Aviso dentro do sistema, com sino e contador (PR \#20, 06/10), e aviso por
+e-mail com preferência por pessoa (PR \#39, 25/10). \\
+\hline
+Ampliação dos gráficos & Atendido &
+Relatórios históricos com série mês a mês, comparação de notas e exportação em
+CSV e PDF (PRs \#21 e \#30). \\
+\hline
+Identidade visual do Sinuelo & Atendido de outra forma &
+A equipe optou por identidade própria do Echo. A escolha privilegiou a
+legibilidade do produto como plataforma, mas deixou de atender o pedido como
+foi feito. \\
+\hline
+Múltiplos setores por usuário & Fora do escopo &
+Registrado como requisito de versão posterior, com a entidade de setor já
+prevista no modelo de dados. \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores a partir do registro de decisões do projeto.}
+\end{quadro}
+
+\pendente{Confirmar com a gerência do Sinuelo se a troca da identidade visual
+do restaurante pela identidade do Echo foi comunicada e aceita. É o único
+pedido da validação em que a equipe decidiu contra o cliente, e a seção 5
+provavelmente vai tocar nesse ponto.}
+
+\subsection{IMPLEMENTAÇÃO DA PLATAFORMA}
+
+A plataforma foi organizada como repositório único com duas aplicações
+independentes e uma pasta de documentação: a interface de programação de
+aplicações (API) em \texttt{api/}, a interface de usuário em \texttt{web/} e
+os documentos de contrato, modelo de dados, roteiro e publicação em
+\texttt{docs/}.
+
+São 226 arquivos versionados e 2.404 linhas de documentação técnica, das quais
+1.031 descrevem o contrato da API, rota por rota.
+
+No lado servidor, a escolha foi Node.js com Express e Prisma sobre PostgreSQL,
+com Docker Compose subindo dois bancos: um de desenvolvimento, persistente, e
+um de teste, efêmero, em porta separada. No lado cliente, React com Vite,
+TypeScript, React Router para as rotas e Recharts para os gráficos. Os dois
+projetos compilam com verificação estrita de tipos, o que significa que nenhum
+valor possivelmente nulo atravessa a fronteira sem tratamento explícito.
+
+\figurapendente{Figura 3 -- Arquitetura da plataforma Echo}{Desenhar o
+diagrama com o navegador do cliente, a interface de usuário publicada na
+Vercel, a API no Render, o banco PostgreSQL no Neon e o serviço de e-mail,
+indicando os protocolos entre eles.}
+
+O modelo de dados chegou ao encerramento com 12 entidades, 5 enumerações e 15
+migrações aplicadas em sequência. A manifestação do cliente é o centro: cada
+registro guarda tipo, comentário opcional, indicador de anonimato, situação de
+tratativa, quem tratou e quando, e se relaciona com uma nota por categoria
+avaliada. Separar a manifestação da nota foi o que permitiu atender o pedido
+de avaliação por múltiplas categorias sem reescrever o formulário.
+
+Em torno dela se organizam as demais entidades. Área e QR Code modelam a
+geografia física do salão, com nome de área único por restaurante e código
+único por QR. Resposta e resposta pronta cobrem o retorno ao cliente.
+Notificação é individual por destinatário, e não um aviso global, o que evita
+que a leitura de uma pessoa apague o aviso das outras. Configuração é uma
+linha única com os parâmetros operacionais, incluindo duração de sessão e
+prazos de retenção.
+
+\begin{quadro}
+\caption{Dimensão da implementação no encerramento do projeto}
+\label{quad:numeros}
+\centering
+\corpoquadro
+\begin{tabular}{|J{7.4cm}|J{4.6cm}|}
+\hline
+\textbf{Item} & \textbf{Quantidade} \\
+\hline
+Período de desenvolvimento & 17/08/2026 a 03/11/2026 \\
+\hline
+\textit{Commits} & 168 \\
+\hline
+Solicitações de incorporação de código (PRs) & 45 \\
+\hline
+Pontos de acesso da API (\textit{endpoints}) & 39 \\
+\hline
+Telas da interface de usuário & 17 \\
+\hline
+Entidades do modelo de dados & 12 \\
+\hline
+Migrações de banco aplicadas & 15 \\
+\hline
+Ações registradas no log de auditoria & 24 \\
+\hline
+Arquivos de teste automatizado & 46 \\
+\hline
+Casos de teste declarados & 543 \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores a partir do repositório do projeto,
+branch \texttt{main}, em 03/11/2026.}
+\notailust{O total de casos de teste é um piso: cerca de vinte blocos são
+parametrizados e geram mais de um caso na execução.}
+\end{quadro}
+
+A API chegou a 39 pontos de acesso, agrupados em treze módulos de rota sob o
+prefixo \texttt{/api}. Três deles são públicos e atendem o cliente sem
+autenticação: identificação da área pelo código do QR, envio da manifestação e
+consulta ao prazo de retenção exibido no formulário. Todos os demais exigem
+token válido e o papel adequado. O contrato documenta 38 deles, com corpo de
+requisição, corpo de resposta e códigos de erro.
+
+A autenticação usa senha com \textit{hash} \textit{bcrypt} e token JWT
+(\textit{JSON Web Token}) assinado, e a aplicação se recusa a carregar se a
+chave de assinatura não estiver definida, em vez de operar com um valor
+padrão.
+
+O detalhe mais importante do controle de acesso é que o papel do usuário e a
+indicação de conta ativa não vêm do token: são lidos do banco a cada
+requisição. Sem essa consulta, desativar ou rebaixar alguém só teria efeito
+quando o token dele expirasse, e um administrador rebaixado conseguiria se
+promover de volta dentro dessa janela.
+
+A interface de usuário terminou com 17 telas, das quais 12 pertencem à gestão
+e 5 são públicas, contada aí a página de erro. Nenhuma delas trabalha com dado
+simulado: todas consultam a API.
+
+As telas de gestão são carregadas sob demanda, decisão que reduziu o download
+do cliente de 234 KB comprimidos para 76 KB. Para quem abre o formulário pelo
+celular na mesa, com rede instável, essa diferença é a diferença entre
+responder e desistir.
+
+O fluxo do cliente foi redesenhado em três etapas depois da validação, com
+construção voltada primeiro ao celular: a tela confirma a área lida no QR
+Code, coleta as notas por categoria e o comentário, e encerra com a
+confirmação de envio. A validação do código do QR acontece na abertura do
+formulário, de modo que um código desativado não permite nem começar o
+preenchimento.
+
+\figurapendente{Figura 4 -- Modelo de dados da plataforma}{Gerar o diagrama
+entidade-relacionamento atualizado a partir do esquema do Prisma. O diagrama
+versionado no projeto está desatualizado: não inclui as entidades de resposta,
+resposta pronta e configuração.}
+
+O trabalho avançou em marcos sucessivos, e cada um deles corresponde a um
+conjunto de PRs. A regra de trabalho foi um PR por item do plano, com
+mensagens de \textit{commit} em português seguindo convenção de prefixos, e
+com um registro de documentação fechando cada um deles. O
+Quadro~\ref{quad:marcos} resume a progressão.
+
+\begin{quadro}
+\caption{Marcos de desenvolvimento da plataforma}
+\label{quad:marcos}
+\centering
+\corpoquadro
+\begin{tabular}{|J{2.0cm}|J{1.6cm}|J{8.4cm}|}
+\hline
+\textbf{Período} & \textbf{PRs} & \textbf{O que foi entregue} \\
+\hline
+17 a 18/08 & \#1 e \#2 &
+Fundação: Express com Prisma e Docker, rotas públicas de identificação de área e
+envio de manifestação, tratamento global de erro e primeira migração. \\
+\hline
+19 a 21/09 & \#3 a \#13 &
+Autenticação com JWT e controle de acesso por papel, ligação do fluxo do cliente
+e do acesso da gestão à API, tratativa de ocorrências com
+situação e rastreio, painel de indicadores, primeira suíte de testes de
+integração e integração contínua. \\
+\hline
+01 a 05/10 & \#14 a \#19 &
+Gestão de usuários com conta ativa e setor, cadastro de áreas, paginação e
+filtros na fila de ocorrências, exportação em CSV e log de auditoria gravado na
+mesma transação da escrita. \\
+\hline
+06 a 09/10 & \#20 a \#32 &
+Notificações individuais, relatórios históricos, duração de sessão
+configurável, verificação de tipos da interface de usuário na integração
+contínua, redesenho
+completo das telas e carregamento sob demanda da área de gestão. \\
+\hline
+15 a 23/10 & \#33 a \#37 &
+Acabamento de acessibilidade, testes automatizados da interface de usuário,
+rotina de retenção de dados, atendimento ao direito do titular e prazos de
+retenção nas configurações. \\
+\hline
+25/10 & \#38 a \#41 &
+Página pública de privacidade, aviso por e-mail à equipe, resposta ao cliente
+enviada pela própria plataforma e respostas prontas. \\
+\hline
+03/11 & \#42 a \#45 &
+Plano de segurança posterior à apresentação: limites de requisição, cabeçalhos
+de segurança, invalidação de sessão na troca de senha e tela de troca da própria
+senha. \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores a partir do histórico de versionamento do
+projeto.}
+\end{quadro}
+
+Algumas decisões de implementação merecem registro porque resolveram problemas
+que não eram óbvios no início. O log de auditoria só cresce: nenhuma rota
+edita ou apaga linha, e o identificador da entidade afetada é guardado como
+texto sem chave estrangeira, de propósito, para que o registro sobreviva à
+exclusão do alvo. O nome do alvo é copiado para o registro no momento da ação,
+e não buscado depois, porque depois ele pode já não existir.
+
+A invalidação de sessão também exigiu cuidado. Ao trocar ou redefinir uma
+senha, as outras sessões daquele usuário precisam cair. A solução foi um
+contador de versão de sessão gravado no usuário e embutido no token, em vez de
+uma marca de tempo: um token emitido no mesmo segundo da troca escaparia da
+comparação por horário, mas não escapa da comparação por contador.
+
+Houve também correção de defeito com consequência séria. A busca por e-mail
+usada no atendimento ao direito do titular passava o texto digitado direto
+para uma comparação com curingas, de modo que um pedido feito com os
+caracteres \texttt{\%@\%} apagava o contato de todos os clientes, e não apenas
+o do solicitante. A correção isolou o escape dos curingas em uma função
+própria e ganhou teste específico.
+
+A equipe não adotou um método nomeado. Não houve Scrum, Kanban nem
+\textit{sprints}, e seria impreciso chamar de \textit{sprint} o que foi, na
+prática, desenvolvimento iterativo e incremental.
+
+O que ficou no lugar de um método está no histórico de versionamento. Os 45 PRs
+são pequenos, temáticos e fechados um a um com a integração contínua aprovada, e
+boa parte deles existe por causa de um pedido do parceiro: a avaliação por
+múltiplas categorias, o retorno ao cliente por e-mail em duas etapas, as
+respostas prontas e a discussão sobre identidade visual nasceram da validação,
+não do planejamento inicial.
+
+O custo dessa escolha também ficou visível. Sem cerimônia fixa e sem
+estimativa registrada, a equipe não teve previsibilidade de prazo, e o próprio
+roteiro do projeto anotou o descompasso entre escopo e calendário como o
+primeiro risco da reta final.
+
+\pendente{Descrever o ritmo de trabalho que o repositório não registra: com
+que frequência a equipe se reunia, como as tarefas eram distribuídas e se
+houve apresentações intermediárias ao professor orientador. O projeto não
+guarda ata, quadro de tarefas nem menção a cerimônia de método ágil, de modo
+que esta é a única parte da seção 4 que não se sustenta no versionamento.}
+
+A divisão do trabalho foi organizada por função, e não por volume de código.
+Houve responsáveis pelo desenvolvimento da API, pelo desenvolvimento da
+interface de usuário, pela modelagem e administração do banco de dados, pela
+documentação técnica, pelo relacionamento com o Restaurante Sinuelo, pela
+verificação e validação do que era entregue e pela preparação das
+apresentações. O código registra essa atribuição em comentário de propriedade
+nos módulos de autenticação, ocorrências, auditoria, configurações, métricas,
+notificações, retenção e usuários.
+
+\pendente{Confirmar qual integrante assumiu cada uma dessas funções:
+desenvolvimento da API, desenvolvimento da interface de usuário, modelagem e
+administração do banco, documentação técnica, relacionamento com o Sinuelo,
+verificação e validação, e apresentações. Vale registrar também quem é a
+pessoa citada na documentação do modelo de dados como parte do time de banco e
+que não consta da lista de integrantes do projeto.}
+
+\subsection{QUALIDADE, SEGURANÇA, PUBLICAÇÃO E PROTEÇÃO DE DADOS}
+
+A verificação automatizada acompanhou a implementação em vez de encerrá-la. No
+fechamento, o projeto tinha 46 arquivos de teste e 543 casos declarados: 380
+na API e 163 na interface de usuário. O número é um piso, porque cerca de
+vinte blocos são parametrizados e cada um gera vários casos na execução.
+
+Os testes da API rodam contra um banco PostgreSQL real, descartável, em porta
+separada do banco de desenvolvimento, com as migrações aplicadas pela própria
+suíte antes do primeiro caso. A aplicação é exportada sem escutar porta, o que
+permite exercitá-la em memória. Essa escolha mantém a cobertura próxima do
+comportamento real: consultas, transações e restrições de unicidade são
+verificadas pelo banco, não por uma simulação dele.
+
+Os testes da interface de usuário seguem a direção oposta e isolam a rede por
+completo. Uma API falsa responde às chamadas previstas, e um pedido feito sem
+ela ligada faz o teste falhar dizendo qual foi. Rota não prevista recebe erro
+explícito. Delamaro, Jino e Maldonado (2016) descrevem essa separação entre
+teste de unidade e teste de integração como condição para localizar o defeito,
+e não apenas detectá-lo.
+
+A suíte foi submetida a uma verificação direta: vinte regras importantes do
+sistema foram quebradas de propósito, uma a uma, para ver se algum teste
+acusava. Dezenove foram acusadas. A exceção documentada é a remoção de espaços
+em volta do e-mail, que o navegador já faz no próprio campo. Esse exercício
+diz mais sobre a utilidade da suíte do que qualquer percentual de cobertura.
+
+\pendente{Informar se existe plano de testes formal fora do repositório e se
+houve teste de aceitação com a gerência do Sinuelo. O projeto tem testes de
+unidade e de integração, mas nenhum documento de plano e nenhum teste de
+aceitação identificado. Se não houve, declarar a lacuna: é o ponto mais
+visível a cobrar numa banca.}
+
+A integração contínua roda em duas tarefas a cada PR e a cada atualização do
+ramo principal: uma verifica tipos e executa os testes da API contra um
+PostgreSQL de serviço; a outra verifica tipos, executa os testes da interface
+de usuário e monta o pacote de produção. O ramo principal tem proteção
+configurada e exige a aprovação dessas verificações antes da incorporação.
+
+A verificação de tipos da interface de usuário mereceu tarefa própria porque o
+empacotador apaga os tipos sem olhar para eles. Até a inclusão dessa tarefa,
+erro de tipo na interface passava pela integração contínua sem ser notado. A
+correção é simples e o efeito é grande: qualquer regressão de tipo passa a
+barrar a incorporação.
+
+Para avaliar a qualidade do produto, a referência adotada foi o modelo da
+ISO/IEC 25010 (ISO; IEC, 2023), que descreve a qualidade de produto de
+software em características mensuráveis. As que o projeto exercitou de forma
+deliberada foram adequação funcional, verificada pela suíte automatizada;
+eficiência de desempenho, com a redução do pacote baixado pelo cliente; e
+segurança, tratada no conjunto de alterações descrito adiante.
+
+A plataforma está publicada e em operação. A interface de usuário responde em
+\url{https://echo-ten-pied.vercel.app}, a API em
+\url{https://echo-api-0fu2.onrender.com} e o banco PostgreSQL está no Neon, os
+três em plano gratuito.
+
+A API expõe uma rota própria de verificação de saúde, que em consulta de 26 de
+novembro de 2026 respondeu com situação normal e identificação do serviço. A
+página pública de privacidade busca na API os prazos de retenção que exibe, em
+vez de trazê-los fixos na tela: alterar a configuração altera o que o cliente
+lê. Na mesma consulta, a página carregou os prazos vindos do banco, o que
+confirma a integração entre interface, API e banco no ambiente publicado.
+
+\pendente{Registrar o nome do projeto no Neon, que é o único dos três serviços
+cujo identificador não aparece nos arquivos nem no ambiente publicado.}
+
+A ordem da publicação importa, porque a interface de usuário precisa da URL da
+API para ser construída e a API precisa da URL da interface para gerar os QR
+Codes. O banco expõe duas cadeias de conexão distintas, e as migrações usam a
+conexão direta, porque os travamentos consultivos do PostgreSQL não sobrevivem
+à passagem pelo intermediário de conexões. As migrações rodam na construção da
+aplicação, e não na inicialização, para que não sejam reexecutadas a cada
+despertar da instância.
+
+A variável de ambiente que aponta para o endereço da interface de usuário é a
+mais delicada do conjunto. Se faltar, a API recai no endereço local e todo QR
+Code gerado em produção aponta para a máquina de desenvolvimento. Um QR Code
+impresso e colado na mesa não se conserta com nova publicação: conserta-se
+reimprimindo. Por isso a verificação pós-publicação inclui, entre seis itens,
+abrir o QR Code gerado e confirmar o domínio de destino.
+
+Duas limitações do plano gratuito ficaram conhecidas e não foram resolvidas. A
+instância da API hiberna por inatividade, e o primeiro acesso seguinte leva
+cerca de 22 segundos para responder; para este produto o peso é maior que o
+normal, porque quem espera está sentado à mesa com o celular na mão. As saídas
+possíveis são um acionamento periódico, que consome a própria cota, ou a
+migração para o plano pago. E o envio de e-mail precisou sair por interface
+HTTPS, e não por SMTP, porque o plano gratuito do servidor de aplicação
+bloqueia as portas de saída de correio.
+
+O tratamento de dados pessoais partiu de um princípio que atravessa o sistema:
+anonimizar, não apagar. Excluir a manifestação removeria os números dos
+painéis e distorceria a série histórica do restaurante; apagar apenas o que
+identifica a pessoa preserva a utilidade do dado e cumpre a finalidade.
+
+Os prazos são parametrizáveis pelo administrador. O padrão do sistema é de 90
+dias para o contato, 365 para o comentário e 90 para as notificações; o
+ambiente publicado, consultado em 26 de novembro de 2026, opera com 365 dias
+tanto para o contato quanto para o comentário.
+
+\pendente{Informar se esses prazos foram validados com a gerência do Sinuelo
+ou com quem responde pelo jurídico do restaurante. O projeto registra essa
+validação como pendente, e ela é o que transforma um número escolhido pela
+equipe em prazo acordado com o responsável pelo tratamento dos dados.}
+
+A rotina de retenção roda ao iniciar a aplicação e de hora em hora, no máximo
+uma vez por dia, é idempotente e resiste a execução concorrente. Ela registra
+no log apenas as quantidades afetadas, nunca o conteúdo removido. Os testes
+específicos de retenção verificam as fronteiras de prazo, a idempotência e,
+sobretudo, que os números dos painéis permanecem iguais antes e depois da
+anonimização.
+
+O direito do titular previsto no art. 18 da LGPD (BRASIL, 2018a) foi
+implementado como rota própria: informado o e-mail, todas as manifestações
+vinculadas a ele são anonimizadas na hora, por comparação exata e consulta
+parametrizada. O registro de auditoria dessa operação guarda somente a
+quantidade de registros atingidos, de modo que o e-mail do solicitante não
+permanece em lugar algum do sistema após o atendimento.
+
+A transparência ao titular recebeu tratamento equivalente. O prazo de retenção
+aparece abaixo do campo de e-mail do formulário e vem da API, não de texto fixo
+na tela, para que alterar a configuração altere também o que o cliente lê.
+
+Há ainda a página pública de privacidade e, no detalhe da ocorrência, quando o
+contato já foi anonimizado, a tela informa a data e o motivo em vez de exibir um
+campo vazio.
+
+A minimização alcançou também os avisos por e-mail. O aviso enviado à equipe
+leva tipo, área, horário, notas e um link, mas não leva o comentário nem o
+contato do cliente, porque numa caixa de correio alheia a política de retenção
+não alcança o dado. É uma decisão discreta e das mais consequentes do
+conjunto.
+
+Na segurança da aplicação, a referência adotada foi o OWASP Top 10 na edição
+de 2021 (OWASP FOUNDATION, 2021), vigente quando o projeto foi concebido. O
+Quadro~\ref{quad:owasp} relaciona as categorias dessa edição com as medidas
+efetivamente implementadas. A correspondência é interpretação dos autores
+deste relatório: o projeto adotou as diretrizes, mas não produziu mapeamento
+categoria por categoria durante o desenvolvimento.
+
+\begin{quadro}
+\caption{Categorias do OWASP Top 10:2021 e medidas implementadas na plataforma}
+\label{quad:owasp}
+\centering
+\corpoquadro
+\begin{tabular}{|J{3.6cm}|J{8.4cm}|}
+\hline
+\textbf{Categoria} & \textbf{Medida implementada} \\
+\hline
+A01 Quebra de controle de acesso &
+Controle por papel com papel e conta ativa relidos do banco a cada requisição;
+geração de QR Code restrita ao administrador; administrador impedido de
+redefinir a própria senha; testes que travam o acesso indevido. \\
+\hline
+A02 Falhas criptográficas &
+Senha armazenada com \textit{hash} \textit{bcrypt}; chave de assinatura do token
+obrigatória; transporte seguro imposto por cabeçalho. \\
+\hline
+A03 Injeção &
+Consultas parametrizadas pelo mapeador objeto-relacional; escape de curingas na
+busca textual; proteção contra injeção de fórmula na exportação em CSV; validação
+de e-mail que impede injeção de parâmetros no endereço de resposta. \\
+\hline
+A04 Projeto inseguro &
+Anonimização em vez de exclusão; desativação em vez de remoção de cadastro;
+notificação individual por destinatário. \\
+\hline
+A05 Configuração indevida &
+Cabeçalhos de segurança aplicados na API; identificação da
+tecnologia removida da resposta; origem de requisição restrita por lista;
+confiança em intermediário declarada como número, não como valor booleano. \\
+\hline
+A06 Componentes vulneráveis &
+Auditoria de dependências da API zerada em 03/11. A dependência de roteamento da
+interface de usuário permanecia com alerta de severidade alta. \\
+\hline
+A07 Falhas de identificação e autenticação &
+Limites de tentativa de acesso por endereço de origem e por e-mail; versão de
+sessão no
+token; duração de sessão configurável; resposta uniforme para e-mail
+inexistente, senha errada e conta desativada; senha mínima de oito caracteres. \\
+\hline
+A09 Falhas de registro e monitoramento &
+Log de auditoria somente de inclusão, com 24 ações, gravado na mesma transação
+da escrita auditada. \\
+\hline
+A08 e A10 &
+Sem tratamento específico nesta edição do projeto. \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores com base em OWASP Foundation (2021) e no
+código do projeto.}
+\end{quadro}
+
+O conjunto de alterações de 3 de novembro concentrou o endurecimento da borda
+pública. Foram configurados sete limites de requisição, cada um calibrado pelo
+uso esperado: imagem de QR Code, acesso ao sistema (por endereço de origem e
+por e-mail), troca de senha, envio de manifestação, identificação de área,
+envio de resposta ao cliente e teto horário de e-mails.
+
+A resposta de excesso informa em quantos segundos a nova tentativa será
+aceita, e a interface traduz isso em mensagem para o usuário.
+
+É preciso registrar o que ficou aberto, porque isso também faz parte do
+resultado. Os cabeçalhos de segurança da interface de usuário não foram
+configurados na plataforma de publicação, e o token de sessão é legível por
+JavaScript, de modo que a política de conteúdo é justamente o que limitaria o
+estrago de um ataque de script. As senhas padrão das contas de demonstração
+permaneciam em aberto num repositório público. Segundo fator de autenticação e
+regras de complexidade de senha ficaram fora do escopo por decisão explícita.
+
+\pendente{Atualizar o parágrafo anterior com o estado na data da entrega: as
+senhas padrão foram trocadas em produção? Os cabeçalhos de segurança da
+interface de usuário foram configurados? A dependência de roteamento foi
+atualizada? A verificação final da confiança em intermediário, com celular em
+rede móvel, foi feita? Os trinta registros de demonstração foram limpos antes
+de qualquer uso real? Se algum item seguir aberto, declarar: lacuna declarada
+é aceitável, lacuna escondida não.}

@@ -1,0 +1,13 @@
+# Temporários do LaTeX — gerados a cada compilação.
+# O PDF final é versionado de propósito: é a entrega da disciplina.
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+build.log

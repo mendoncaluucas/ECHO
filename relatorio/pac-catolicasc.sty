@@ -1,0 +1,446 @@
+% ============================================================================
+%  pac-catolicasc.sty
+%  Formatacao do Relatorio Final do PAC Extensionista
+%  Centro Universitario Catolica de Santa Catarina - Joinville
+%  Curso de Engenharia de Software
+%
+%  TODA a formatacao do relatorio vive neste arquivo. Os arquivos de secao
+%  em secoes/ contem apenas texto; main.tex apenas monta o documento.
+%
+%  Base normativa: ABNT NBR 14724:2024 (apresentacao), NBR 6024:2012
+%  (numeracao progressiva), NBR 6027:2012 (sumario), NBR 10520:2023
+%  (citacoes) e NBR 6023:2025 (referencias), com as precedencias do modelo
+%  da disciplina registradas em comentario onde ha conflito.
+%
+%  Motor de compilacao: LuaLaTeX (Arial real via fontspec).
+%  Caminho alternativo: pdfLaTeX (Helvetica/TeX Gyre Heros).
+% ============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pac-catolicasc}[2026/11/26 v1.0 Relatorio do PAC Extensionista]
+
+% ---------------------------------------------------------------------------
+% 1. GEOMETRIA DA PAGINA
+%    A4; margens superior 3 cm, inferior 2 cm, esquerda 3 cm, direita 2 cm.
+%    headsep + headheight somam 3 cm com o topo, de modo que a linha de base
+%    do numero de pagina cai a 2 cm da borda superior da folha.
+% ---------------------------------------------------------------------------
+\RequirePackage[a4paper,
+  top=3cm, bottom=2cm, left=3cm, right=2cm,
+  headheight=14pt, headsep=0.87cm,
+  includeheadfoot=false]{geometry}
+
+% ---------------------------------------------------------------------------
+% 2. IDIOMA, CODIFICACAO E FONTE
+% ---------------------------------------------------------------------------
+\RequirePackage{iftex}
+
+\ifLuaTeX
+  % --- Caminho principal: Arial real -------------------------------------
+  \RequirePackage{fontspec}
+  \setmainfont{Arial}
+  \newcommand{\pacmotor}{LuaLaTeX + fontspec + Arial}
+\else
+  % --- Caminho alternativo: Helvetica (metrica equivalente a Arial) ------
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{tgheros}
+  \renewcommand{\familydefault}{\sfdefault}
+  \newcommand{\pacmotor}{pdfLaTeX + TeX Gyre Heros}
+\fi
+
+\RequirePackage[brazilian]{babel}
+\RequirePackage{microtype}
+\RequirePackage{indentfirst}   % recuo tambem no primeiro paragrafo da secao
+
+% ---------------------------------------------------------------------------
+% 3. ESPACAMENTO
+%    Entrelinhas 1,5 no corpo; recuo de primeira linha 1,25 cm;
+%    nenhum espaco extra entre paragrafos.
+% ---------------------------------------------------------------------------
+\RequirePackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---------------------------------------------------------------------------
+% 4. CORES E MARCADORES DE PENDENCIA
+%    \pendente{...} destaca em amarelo, com rotulo, tudo que depende de
+%    informacao que so a equipe possui. O destaque atravessa quebra de linha.
+% ---------------------------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{pacPendencia}{RGB}{255,237,145}
+\definecolor{pacPendenciaTexto}{RGB}{124,45,18}
+
+% O destaque com fundo amarelo atravessando quebra de linha so existe no
+% LuaLaTeX, via lua-ul. No caminho alternativo (pdfLaTeX) o marcador sai em
+% negrito colorido, sem fundo: muda a aparencia, nao a visibilidade.
+\ifLuaTeX
+  \RequirePackage{luacolor}   % exigido pelo lua-ul para o fundo colorido
+  \RequirePackage{lua-ul}
+  \newcommand{\pendente}[1]{%
+    \highLight[pacPendencia]{%
+      \textcolor{pacPendenciaTexto}{\textbf{[A PREENCHER]}} #1}%
+  }
+\else
+  \newcommand{\pendente}[1]{%
+    \textcolor{pacPendenciaTexto}{\textbf{[A PREENCHER]} \textbf{#1}}%
+  }
+\fi
+
+% Marcador de bloco, para um paragrafo inteiro que ainda nao existe.
+% Uso: \blocopendente{o que precisa ser escrito aqui}
+\newenvironment{blocopendente}{%
+  \par\addvspace{\baselineskip}%
+  \noindent\begingroup
+  \color{pacPendenciaTexto}\bfseries
+  \leftskip=0.5cm \rightskip=0.5cm
+  \noindent\rule{\dimexpr\linewidth-1cm\relax}{0.6pt}\par\nobreak\vspace{2pt}%
+}{%
+  \par\nobreak\vspace{2pt}\noindent\rule{\dimexpr\linewidth-1cm\relax}{0.6pt}%
+  \endgroup\par\addvspace{\baselineskip}%
+}
+
+% Marcador de figura ausente: reserva o lugar da ilustracao.
+% Uso: \figurapendente{Figura 1 - Titulo}{o que a figura deve mostrar}
+\newcommand{\figurapendente}[2]{%
+  \par\addvspace{\baselineskip}%
+  \begin{center}
+  \setlength{\fboxrule}{0.8pt}%
+  \fcolorbox{pacPendenciaTexto}{pacPendencia!35}{%
+    \parbox{0.85\linewidth}{%
+      \singlespacing\fontsize{10}{12}\selectfont\centering
+      \textcolor{pacPendenciaTexto}{\textbf{[FIGURA A INSERIR]}}\\[2pt]
+      \textbf{#1}\\[2pt]
+      #2\\[6pt]
+      \textit{Salvar o arquivo em \texttt{figuras/} e substituir este comando
+      por \texttt{\textbackslash includegraphics}.}
+    }%
+  }
+  \end{center}
+  \addvspace{\baselineskip}%
+}
+
+% ---------------------------------------------------------------------------
+% 5. TITULOS DE SECAO
+%    Primaria:   MAIUSCULAS + NEGRITO, 12 pt, a esquerda, em folha nova.
+%    Secundaria: MAIUSCULAS sem negrito, 12 pt, a esquerda.
+%    Terciaria:  inicial maiuscula + negrito, 12 pt, a esquerda.
+%    Indicativo separado do titulo por um espaco, sem ponto (NBR 6024:2012).
+%    Os titulos sao escritos JA em maiusculas nos arquivos de secao, para que
+%    o sumario reproduza a mesma grafia e tipografia do texto.
+% ---------------------------------------------------------------------------
+\RequirePackage{titlesec}
+
+\titleformat{\section}{\normalsize\bfseries\raggedright}{\thesection}{1ex}{}
+\titleformat{\subsection}{\normalsize\mdseries\raggedright}{\thesubsection}{1ex}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\raggedright}{\thesubsubsection}{1ex}{}
+
+\titlespacing*{\section}{0pt}{0pt}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% Toda secao primaria comeca em folha nova.
+\let\pacSectionOriginal\section
+\renewcommand{\section}{\clearpage\pacSectionOriginal}
+
+% A classe report numera por padrao so ate a subsecao (secnumdepth 2). Sem a
+% linha abaixo, uma secao terciaria sairia sem indicativo numerico.
+\setcounter{secnumdepth}{3}
+
+% Numeracao das secoes sem ponto depois do ultimo digito.
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% Secao sem indicativo numerico (APENDICES, ANEXOS): centralizada, em negrito,
+% e listada no sumario. Uso: \secaosemnumero{APENDICES}
+\newcommand{\secaosemnumero}[1]{%
+  \clearpage
+  \phantomsection
+  \begingroup
+    \centering\normalsize\bfseries #1\par
+  \endgroup
+  \addcontentsline{toc}{section}{\texorpdfstring{\protect\bfseries #1}{#1}}%
+  \vspace{\baselineskip}\par\nobreak
+}
+
+% Subtitulo interno sem numeracao, para os apendices e anexos.
+\newcommand{\subtitulosemnumero}[1]{%
+  \par\addvspace{\baselineskip}%
+  \noindent\textbf{#1}\par\nobreak\addvspace{0.3\baselineskip}%
+}
+
+% ---------------------------------------------------------------------------
+% 6. SUMARIO (NBR 6027:2012)
+%    Titulo SUMARIO centralizado, maiusculas, negrito, sem indicativo.
+%    Primarias em negrito; secundarias sem negrito. Ate o nivel secundario.
+% ---------------------------------------------------------------------------
+\RequirePackage{tocloft}
+% O babel redefine \contentsname no inicio do documento; por isso a troca
+% precisa ser feita depois dele.
+\AtBeginDocument{\renewcommand{\contentsname}{SUM\'ARIO}}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\cfttoctitlefont}{\hfill\normalsize\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{\baselineskip}
+
+\renewcommand{\cftsecfont}{\normalsize\bfseries}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries}
+\renewcommand{\cftsecleader}{\bfseries\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0pt}
+
+\renewcommand{\cftsubsecfont}{\normalsize\mdseries}
+\renewcommand{\cftsubsecpagefont}{\normalsize\mdseries}
+\setlength{\cftbeforesubsecskip}{0pt}
+
+% ---------------------------------------------------------------------------
+% 7. CABECALHO, RODAPE E PAGINACAO
+%    Unico elemento: o numero da folha, canto superior direito, 10 pt.
+%    Contagem comeca na ficha de aprovacao; impressao comeca na INTRODUCAO.
+% ---------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+
+\fancypagestyle{numerado}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}%
+}
+
+% O estilo "plain" e usado automaticamente pelo \tableofcontents; esvaziamos
+% para que nenhum numero apareca nas folhas pre-textuais.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% ---------------------------------------------------------------------------
+% 8. CITACOES (NBR 10520:2023)
+%    Curta (ate 3 linhas): no corpo, entre aspas duplas, 12 pt.
+%    Longa (mais de 3 linhas): recuo de 4 cm, 10 pt, espaco simples, sem aspas.
+% ---------------------------------------------------------------------------
+\newenvironment{citacao}{%
+  \par\addvspace{\baselineskip}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{0pt}}%
+  \item[]\singlespacing\fontsize{10}{12}\selectfont
+}{%
+  \end{list}\addvspace{\baselineskip}\par
+}
+
+% Expressoes latinas em italico, conforme a NBR 10520:2023.
+\newcommand{\etal}{\textit{et al.}}
+\newcommand{\apud}{\textit{apud}}
+
+% ---------------------------------------------------------------------------
+% 9. ILUSTRACOES, QUADROS E TABELAS
+%    Titulo ACIMA, fonte LOGO ABAIXO, 10 pt, espaco simples, centralizadas.
+%    Quadro = dado textual, bordas fechadas. Tabela = dado numerico, laterais
+%    abertas.
+% ---------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{figuras/}}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{float}
+\RequirePackage{booktabs}
+\RequirePackage{caption}
+\RequirePackage{newfloat}
+
+\DeclareFloatingEnvironment[
+  fileext=loq,
+  listname={LISTA DE QUADROS},
+  name=Quadro,
+  placement=H]{quadro}
+
+% O tamanho vem de \footnotesize, redefinido na secao 11 para exatamente
+% 10 pt. A chave "small" da classe em 12 pt daria 10,95 pt, acima do que a
+% NBR 14724 pede para titulo, conteudo e fonte de ilustracao.
+\captionsetup{
+  font={footnotesize,singlespacing},
+  labelfont={footnotesize},
+  labelsep=endash,
+  justification=raggedright,
+  singlelinecheck=false,
+  position=above,
+  skip=4pt
+}
+\captionsetup[quadro]{position=above, skip=4pt}
+
+% Fonte da ilustracao: logo abaixo, alinhada a esquerda, 10 pt, espaco simples.
+\newcommand{\fonteilust}[1]{%
+  \par\vspace{2pt}%
+  {\singlespacing\fontsize{10}{12}\selectfont\raggedright Fonte: #1\par}%
+}
+
+% Nota da ilustracao, quando houver: vem depois da fonte.
+\newcommand{\notailust}[1]{%
+  \par\vspace{1pt}%
+  {\singlespacing\fontsize{10}{12}\selectfont\raggedright Nota: #1\par}%
+}
+
+% Corpo de quadro em 10 pt com espaco simples.
+\newcommand{\corpoquadro}{\singlespacing\fontsize{10}{12}\selectfont}
+
+% Coluna justificada de largura fixa, com quebra de linha.
+\newcolumntype{J}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------------------------------------------------------------------------
+% 10. LISTAS
+%     Usadas com parcimonia; espaco simples e sem folga extra entre itens.
+% ---------------------------------------------------------------------------
+\RequirePackage{enumitem}
+\setlist{nosep, leftmargin=1.25cm, topsep=0.3\baselineskip}
+\setlist[itemize]{label=\textbf{--}}
+
+% ---------------------------------------------------------------------------
+% 11. NOTAS DE RODAPE
+%     10 pt, espaco simples.
+% ---------------------------------------------------------------------------
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+\let\pacFootnoteOriginal\footnote
+\renewcommand{\footnote}[1]{\pacFootnoteOriginal{\singlespacing #1}}
+
+% ---------------------------------------------------------------------------
+% 12. REFERENCIAS (NBR 6023:2025 + modelo da disciplina)
+%     Ordem alfabetica, espaco simples dentro de cada referencia, alinhadas a
+%     esquerda (nao justificadas), 0 pt antes e depois.
+%     CONFLITO RESOLVIDO A FAVOR DO MODELO: a ABNT pede UM espaco simples em
+%     branco entre referencias; o modelo da disciplina pede DOIS "enter".
+%     Vale o modelo, porque e por ele que o trabalho e corrigido.
+% ---------------------------------------------------------------------------
+\newenvironment{referencias}{%
+  \singlespacing
+  \raggedright
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{\baselineskip}%
+}{%
+  \par
+}
+
+% Uma referencia da lista. Uso: \referencia{ASSOCIACAO ... 2024.}
+\newcommand{\referencia}[1]{#1\par}
+
+% ---------------------------------------------------------------------------
+% 13. CAPA E FICHA DE APROVACAO
+%     Dados institucionais e da equipe definidos uma unica vez em main.tex.
+% ---------------------------------------------------------------------------
+
+% Logotipo institucional, centralizado no topo da capa.
+% Para trocar a arte, substituir o arquivo figuras/logo-catolica.png; para
+% mudar o tamanho, alterar apenas a largura abaixo. Nenhuma outra edicao.
+\newcommand{\logoinstitucional}{%
+  \includegraphics[width=3cm]{logo-catolica}%
+}
+
+\newcommand{\pacInstituicao}{}
+\newcommand{\pacCurso}{}
+\newcommand{\pacTitulo}{}
+\newcommand{\pacSubtitulo}{}
+\newcommand{\pacProfessor}{}
+\newcommand{\pacCidade}{}
+\newcommand{\pacDataEntrega}{}
+\newcommand{\pacAnoEntrega}{}
+\newcommand{\pacNatureza}{}
+\newcommand{\pacIntegrantes}{}
+
+\newcommand{\instituicao}[1]{\renewcommand{\pacInstituicao}{#1}}
+\newcommand{\curso}[1]{\renewcommand{\pacCurso}{#1}}
+\newcommand{\titulotrabalho}[1]{\renewcommand{\pacTitulo}{#1}}
+\newcommand{\subtitulotrabalho}[1]{\renewcommand{\pacSubtitulo}{#1}}
+\newcommand{\professorresponsavel}[1]{\renewcommand{\pacProfessor}{#1}}
+\newcommand{\cidade}[1]{\renewcommand{\pacCidade}{#1}}
+\newcommand{\datadaentrega}[1]{\renewcommand{\pacDataEntrega}{#1}}
+\newcommand{\anodaentrega}[1]{\renewcommand{\pacAnoEntrega}{#1}}
+\newcommand{\natureza}[1]{\renewcommand{\pacNatureza}{#1}}
+\newcommand{\integrantes}[1]{\renewcommand{\pacIntegrantes}{#1}}
+
+% --- Capa ------------------------------------------------------------------
+% Ordem: logotipo, instituicao, curso, equipe, titulo em destaque, subtitulo,
+% cidade e ano em linhas separadas no pe da folha.
+\newcommand{\capa}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \singlespacing
+    \logoinstitucional\par
+    \vspace{1cm}
+    \MakeUppercase{\pacInstituicao}\par
+    \MakeUppercase{\pacCurso}\par
+    \vfill
+    \pacIntegrantes\par
+    \vfill
+    % Capa em corpo 12, como todo o resto: o destaque do titulo e o negrito,
+    % nao o aumento de tamanho.
+    {\bfseries\MakeUppercase{\pacTitulo}}\par
+    \vspace{0.3cm}
+    \MakeUppercase{\pacSubtitulo}\par
+    \vfill
+    \MakeUppercase{\pacCidade}\par
+    \pacAnoEntrega\par
+  \end{center}
+  \newpage
+}
+
+% --- Ficha de aprovacao ----------------------------------------------------
+% Segunda folha. Sem numero impresso, mas e onde comeca a contagem das folhas.
+\newcommand{\fichadeaprovacao}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \singlespacing
+    \pacIntegrantes\par
+    \vspace{3cm}
+    \MakeUppercase{\pacTitulo} \textendash{} \MakeUppercase{\pacSubtitulo}\par
+  \end{center}
+  \vspace{2cm}
+  % Natureza do trabalho: bloco na metade direita da folha, justificado,
+  % espaco simples, 12 pt.
+  \begin{flushright}
+    \begin{minipage}{8cm}
+      \singlespacing\normalsize
+      \setlength{\parindent}{0pt}
+      \pacNatureza
+    \end{minipage}
+  \end{flushright}
+  \vspace{2.5cm}
+  \begin{center}
+    \singlespacing
+    \pacCidade, \pacDataEntrega\par
+    \vspace{2.5cm}
+    \rule{8cm}{0.5pt}\par
+    \pacProfessor\par
+    Professor respons\'avel\par
+  \end{center}
+  \newpage
+}
+
+% --- Sumario ---------------------------------------------------------------
+\newcommand{\sumario}{%
+  \thispagestyle{empty}%
+  \singlespacing
+  \tableofcontents
+  \onehalfspacing
+  \clearpage
+}
+
+% ---------------------------------------------------------------------------
+% 14. HYPERREF (carregado por ultimo)
+% ---------------------------------------------------------------------------
+\RequirePackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Relatorio Final - PAC Extensionista - Echo},
+  pdfsubject={Relatorio Final do PAC Extensionista},
+  pdfkeywords={PAC Extensionista, extensao universitaria, feedback, QR Code},
+  pdfcreator={LaTeX},
+  bookmarksnumbered=true
+}
+
+\endinput

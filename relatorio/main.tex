@@ -1,0 +1,81 @@
+% ============================================================================
+%  RELATORIO FINAL - PAC EXTENSIONISTA
+%  Projeto Echo - plataforma de coleta de feedback por QR Code
+%  Centro Universitario Catolica de Santa Catarina - Joinville
+%  Curso de Engenharia de Software - 2026
+%
+%  Compilacao (motor que ficou valendo): LuaLaTeX
+%     latexmk -lualatex -interaction=nonstopmode main.tex
+%  Caminho alternativo, se a Arial nao estiver disponivel:
+%     latexmk -pdf -interaction=nonstopmode main.tex
+%
+%  Toda a formatacao esta em pac-catolicasc.sty. Nao formatar dentro do texto.
+% ============================================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage{pac-catolicasc}
+
+% ---------------------------------------------------------------------------
+% DADOS DO TRABALHO - definidos uma unica vez, aqui
+% ---------------------------------------------------------------------------
+\instituicao{Centro Universit\'ario Cat\'olica de Santa Catarina -- Joinville}
+\curso{Curso de Engenharia de Software}
+\titulotrabalho{Relat\'orio Final}
+\subtitulotrabalho{PAC Extensionista}
+\professorresponsavel{Prof. Edson Vaz Lopes}
+\cidade{Joinville}
+
+% Data da entrega. Trocar XX e XXXXXXXX pelo dia e pelo mes combinados com o
+% professor. Este e o UNICO lugar do projeto onde a data aparece.
+\datadaentrega{XX de XXXXXXXX de 2026}
+\anodaentrega{2026}
+
+% Equipe, em ordem alfabetica pelo primeiro nome, como no README do projeto.
+\integrantes{%
+  Alisson Gabriel Anderle\\
+  Henrique Cordeiro de Oliveira\\
+  Lucas Rog\'erio Mendon\c{c}a\\
+  Nicholas Scoz dos Santos\\
+  Victor Henrique Kunz\\
+  Vinicius Steuernagel%
+}
+
+% Natureza do trabalho - texto literal do modelo da disciplina.
+\natureza{%
+  RELAT\'ORIO do PAC Extensionista apresentado como requisito parcial de
+  avalia\c{c}\~ao na disciplina PAC Extensionista no curso de gradua\c{c}\~ao
+  de Engenharia de Software do Centro Universit\'ario Cat\'olica de Santa
+  Catarina em Joinville, sob supervis\~ao e orienta\c{c}\~ao do professor
+  Edson Vaz Lopes.%
+}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% --- Elementos pre-textuais ------------------------------------------------
+% A capa nao e contada. A contagem das folhas comeca na ficha de aprovacao.
+% A numeracao so passa a ser impressa na primeira folha da INTRODUCAO.
+\pagestyle{empty}
+
+\capa
+\fichadeaprovacao
+\sumario
+
+% --- Elementos textuais ----------------------------------------------------
+\pagestyle{numerado}
+
+\input{secoes/01-introducao}
+\input{secoes/02-publico-beneficiado}
+\input{secoes/03-objetivos}
+\input{secoes/04-atividades-realizadas}
+\input{secoes/05-avaliacao-publico}
+\input{secoes/06-consideracoes-finais}
+\input{secoes/07-engajamento-colegas}
+\input{secoes/08-referencias}
+
+% --- Elementos pos-textuais ------------------------------------------------
+\input{secoes/09-apendices}
+\input{secoes/10-anexos}
+
+\end{document}

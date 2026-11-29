@@ -1,0 +1,138 @@
+% ============================================================================
+% 7 ENGAJAMENTO COM OS PROJETOS DOS COLEGAS
+%
+% Um parágrafo por projeto, quatro projetos de equipes diferentes, respondendo
+% às três perguntas do modelo: que problema resolveu e para qual público; qual a
+% principal diferença de abordagem em relação ao Echo; o que aplicaríamos ou
+% evitaríamos num projeto futuro.
+%
+% O conteúdo técnico abaixo foi levantado nos repositórios públicos dos
+% colegas. O que NÃO se levanta num repositório é a impressão da apresentação
+% ao vivo, e o modelo avisa que resposta genérica não é aceita: por isso cada
+% parágrafo termina com um marcador.
+% ============================================================================
+
+\section{ENGAJAMENTO COM OS PROJETOS DOS COLEGAS}
+
+Os quatro projetos comentados a seguir são de equipes distintas e foram
+examinados em seus repositórios públicos. Em três deles as tecnologias têm
+interseção com as do Echo, o que torna a comparação concreta em vez de
+retórica.
+
+\subsection{UNICATÓLICA}
+
+O projeto UniCatólica atacou o isolamento do aluno e a fragmentação da
+comunicação acadêmica em grupos de mensagens, propondo uma rede social interna
+para os mais de três mil alunos do campus de Joinville, com piloto restrito a
+Engenharia de Software. O público é a própria comunidade acadêmica, sem
+parceiro externo. A diferença de abordagem em relação ao Echo é dupla. Na
+engenharia, a equipe escolheu Angular no cliente e Java com Quarkus no
+servidor, organizados como monolito modular, e elegeu um contrato OpenAPI como
+fonte da verdade, validado por tarefa própria na integração contínua; o Echo
+documentou o contrato em texto e verificou o comportamento por testes de
+integração, o que é menos rigoroso na fronteira. No produto, o UniCatólica
+trata de conteúdo gerado por usuário identificado e por isso investiu em
+moderação, com cuidado explícito para não expor quem denuncia, enquanto o Echo
+trata de manifestação anônima e investiu em retenção e auditoria. Num projeto
+futuro aplicaríamos duas práticas deles: validar o contrato da interface de
+programação na própria integração contínua, de modo que divergência entre
+documento e código barre a incorporação, e separar o teste de ponta a ponta
+simulado do teste contra servidor real, porque os dois falham por motivos
+diferentes. Evitaríamos duas: deixar o arquivo de apresentação do servidor com
+o texto padrão gerado pelo framework, com a documentação real escondida em
+pasta de trabalho interna, e permitir incorporação sem revisão humana
+obrigatória.
+
+\pendente{Acrescentar aqui a impressão da apresentação ao vivo do UniCatólica:
+o que a equipe demonstrou, que pergunta foi feita a eles, o que ficou claro na
+demonstração e que não está no repositório. Sem isso, o parágrafo tende a ser
+lido como resposta genérica.}
+
+\subsection{TORQUE GESTÃO}
+
+O Torque Gestão enfrentou a administração em papel das oficinas mecânicas de
+pequeno e médio porte, com perda de ordens de serviço e de histórico do
+veículo, e clientes que ligam para saber do conserto. O público são oficinas
+da região de Joinville, citadas como fonte de requisito, mas sem uma oficina
+parceira nomeada no repositório. A diferença principal em relação ao Echo está
+no equilíbrio entre as pontas: eles investiram muito no servidor, em Python
+com FastAPI e migrações versionadas, e levaram a estratégia de testes bem além
+do que o Echo fez, com teste de carga, teste de acessibilidade e critérios de
+aceitação escritos em linguagem estruturada; a interface de usuário, porém,
+permaneceu como protótipo, e a interface de produção não existe. O Echo fez o
+contrário, entregando interface de produção completa e publicada, com
+estratégia de teste mais estreita. De lá levaríamos duas práticas. A primeira
+é o teste de carga dentro da integração contínua, com limite de latência e de
+taxa de falha definidos antes da execução, o que no Echo corresponderia a
+simular o pico de escaneamento no horário do almoço. A segunda é verificar a
+migração do banco para frente e para trás em banco real, porque a reversão
+nunca é exercitada até o dia em que precisa funcionar. Evitaríamos declarar
+uma licença na página do repositório e outra no texto de apresentação, e
+evitaríamos manter publicação manual sem rotina de cópia de segurança do
+banco, pendência que a própria equipe registrou.
+
+\pendente{Acrescentar aqui a impressão da apresentação ao vivo do Torque
+Gestão: o que foi demonstrado, se mostraram a interface de produção ou o
+protótipo, e o que a equipe respondeu quando questionada sobre as pendências.}
+
+\subsection{STUDIO KEER}
+
+O Studio Keer substituiu o controle em planilha e papel de um estúdio de
+pilates e fisioterapia, atacando como dor principal o excesso de agendamentos
+num mesmo horário. O público é interno: a recepção opera o sistema e o
+paciente nunca acessa, o que inverte a lógica do Echo, em que o cliente final
+é justamente quem alimenta o sistema e nunca tem conta. Essa inversão explica
+a diferença técnica. Como ali todo acesso é identificado e interno, a equipe
+concentrou esforço na consistência da regra de negócio, isolando num único
+arquivo a decisão sobre competência e vencimento da cobrança e tornando a
+capacidade configurável por serviço, em vez de fixá-la no código; o Echo,
+exposto na borda pública, concentrou esforço em limite de requisição, retenção
+e auditoria. O que mais vale aplicar deles não é código: é a matriz de
+premissas, um documento em que cada suposição sobre o negócio recebe um estado
+(confirmada, aguardando, contraditória ou descartada) e um custo de mudança, e
+que serve de pauta pronta para a próxima reunião com o parceiro. Duas
+premissas da equipe foram desmentidas pela cliente antes de virarem código, e
+o documento mostra isso. Aplicaríamos também o registro de decisões com risco
+aceito e alternativa descartada, e a semente de demonstração com datas
+relativas, que permite mostrar o sistema vivo em qualquer data. Evitaríamos
+escrever uma regra de processo que o histórico não cumpre: o documento de
+fluxo de trabalho deles proíbe \textit{commit} direto no ramo principal e
+exige revisão, e o histórico registra oitenta e quatro \textit{commits} para
+cinco solicitações de incorporação. Evitaríamos também fechar o escopo sem
+nenhum teste de interface, deixando a tela mais complexa do produto sem rede
+de segurança.
+
+\pendente{Acrescentar aqui a impressão da apresentação ao vivo do Studio Keer:
+o que foi demonstrado, como explicaram a prevenção de excesso de agendamento e
+o que a equipe comentou sobre as premissas que seguem em aberto.}
+
+\subsection{AUTOS}
+
+O AutOS construiu um sistema de gestão para a oficina Franz Motors, em
+Joinville, cobrindo cliente, veículo, estoque, ordem de serviço, financeiro e
+relatório, para uma operação de dois a cinco usuários simultâneos. É o projeto
+tecnicamente mais próximo do Echo: as mesmas tecnologias de servidor, o mesmo
+mapeador objeto-relacional, mesmo banco, mesma trinca de serviços de
+publicação. Por isso a comparação é a mais útil das quatro, e a diferença não
+está na tecnologia, mas na natureza do produto e na profundidade da
+verificação. O AutOS é um sistema interno em que todo usuário tem conta, ao
+passo que o Echo capta de pessoas que não têm conta e não voltam, o que
+desloca o risco para a borda pública. E eles foram mais fundo em teste: além
+da camada de integração, mantiveram teste de ponta a ponta com navegador na
+integração contínua e teste de carga com meta declarada de erro e de latência,
+enquanto o Echo parou nos testes de integração e de componente. Produziram
+também material voltado ao usuário final, com manual, roteiro de treinamento e
+plano de aceitação, e marcaram a entrega em quatro versões nomeadas, uma delas
+corrigindo defeitos encontrados no teste de aceitação. Para um projeto futuro,
+o que mais vale levar deles é esse pacote de entrega ao parceiro, que é
+exatamente o que falta ao Echo para sair da vitrine e entrar na operação,
+junto do teste com navegador rodando na integração contínua. Evitaríamos duas
+coisas que a própria documentação deles reconhece: executar o plano de
+aceitação em produção com dado de teste misturado ao dado real, em vez de
+manter ambiente de homologação separado, e apresentar número de desempenho
+medido só na máquina de desenvolvimento, que não diz nada sobre a latência
+real da infraestrutura gratuita.
+
+\pendente{Acrescentar aqui a impressão da apresentação ao vivo do AutOS: o que
+foi demonstrado, se mostraram o material de treinamento da oficina e o que a
+equipe relatou sobre o uso real pelo parceiro.}
