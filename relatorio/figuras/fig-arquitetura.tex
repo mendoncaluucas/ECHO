@@ -1,0 +1,111 @@
+% ============================================================================
+%  Figura: arquitetura da plataforma Echo.
+%
+%  Desenhada a partir do codigo, nao de documentacao: api/src/app.ts (helmet,
+%  CORS, trust proxy, montagem das 13 rotas), api/src/limites.ts (limite de
+%  requisicoes), api/src/middlewares/auth.ts (JWT + papel conferidos no banco),
+%  api/src/server.ts (rodada de retencao), api/src/email.ts (Resend por HTTPS),
+%  web/src/app/services/api.ts (VITE_API_URL) e docs/DEPLOY.md (Vercel, Render,
+%  Neon com pooler).
+%
+%  Largura natural: ~15,1 cm, dentro dos 16 cm da mancha de texto.
+% ============================================================================
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  cx/.style={draw=black!55, fill=black!4, rounded corners=1.5pt,
+             align=center, inner sep=3pt},
+  camada/.style={cx, fill=black!8, text width=7.0cm},
+  token/.style={camada, draw=echoDestaque, fill=echoDestaque!8},
+  nota/.style={cx, draw=black!40, fill=white, align=left, text width=6.4cm},
+  liga/.style={-{Latex[length=1.5mm]}, draw=black!60, line width=0.5pt},
+  ligatoken/.style={liga, draw=echoDestaque},
+  ligapub/.style={liga, dashed, draw=black!55},
+  rot/.style={fill=white, inner sep=1pt, align=center}
+]
+
+% ----- quem usa a plataforma ----------------------------------------------
+\node[cx, text width=6.2cm, anchor=north west] (cliente) at (0,0)
+  {\textbf{Cliente, no navegador do celular}\\
+   chega pelo QR Code impresso na mesa};
+\node[cx, text width=6.2cm, anchor=north east] (gestao) at (15.1,0)
+  {\textbf{Equipe de gest\~ao, no navegador}\\
+   coordenador, gerente ou administrador};
+
+% ----- interface ----------------------------------------------------------
+\node[cx, text width=14.4cm, anchor=north] (web) at (7.55,-2.5)
+  {\textbf{Interface em React, Vite e TypeScript --- publicada na Vercel}\\
+   telas p\'ublicas do cliente e telas da gest\~ao, carregadas sob demanda};
+
+% ----- camadas da API -----------------------------------------------------
+\node[anchor=north, align=center, text width=7.4cm] (apititulo) at (4.2,-4.5)
+  {\textbf{API em Node.js, Express e Prisma}\\\textbf{publicada no Render}};
+
+\node[camada, anchor=north]    (l1) at (4.2,-6.0)
+  {Cabe\c{c}alhos de seguran\c{c}a (\textit{helmet}) e CORS restrito \`a origem da Vercel};
+\node[camada, anchor=north]    (l2) at (4.2,-7.3)
+  {Limite de requisi\c{c}\~oes, por endere\c{c}o de rede ou por conta};
+\node[token, anchor=north]     (l3) at (4.2,-8.6)
+  {Autentica\c{c}\~ao: token JWT conferido no banco a cada requisi\c{c}\~ao};
+\node[token, anchor=north]     (l4) at (4.2,-9.9)
+  {Autoriza\c{c}\~ao por papel (coordenador, gerente, administrador)};
+\node[camada, anchor=north]    (l5) at (4.2,-11.2)
+  {Rotas: 39 \textit{endpoints} em 13 m\'odulos};
+\node[camada, anchor=north]    (l6) at (4.2,-12.2)
+  {Camada de dados: Prisma Client};
+
+% ----- notas internas da API ----------------------------------------------
+\node[nota, anchor=north] (pub) at (11.6,-6.0)
+  {\textbf{Rotas p\'ublicas, sem token} (7 das 39): abertura do formul\'ario e
+   envio do \textit{feedback}, prazos de reten\c{c}\~ao, \textit{login},
+   listagem de \'areas, imagem do QR Code e \textit{health check}. N\~ao
+   passam pela autentica\c{c}\~ao nem pela autoriza\c{c}\~ao, mas passam pelo
+   limite de requisi\c{c}\~oes.};
+\node[nota, anchor=north] (ret) at (11.6,-10.1)
+  {\textbf{Rotina de reten\c{c}\~ao (LGPD)}: roda ao ligar a API e de hora em
+   hora, no m\'aximo uma vez por dia. Anonimiza contato, coment\'ario e
+   respostas vencidos e apaga notifica\c{c}\~oes antigas.};
+
+% ----- moldura da API -----------------------------------------------------
+\node[draw=black!70, rounded corners=2pt, inner sep=5pt, fit=(apititulo)(l1)(l6)(pub)(ret)] (api) {};
+
+% ----- infraestrutura de apoio -------------------------------------------
+\node[cx, text width=6.2cm, anchor=north] (banco) at (4.2,-14.3)
+  {\textbf{PostgreSQL gerenciado --- Neon}\\
+   conex\~ao da aplica\c{c}\~ao pelo \textit{pooler}; conex\~ao direta s\'o
+   para as migra\c{c}\~oes};
+\node[cx, text width=6.2cm, anchor=north] (email) at (11.6,-14.3)
+  {\textbf{Servi\c{c}o de e-mail --- Resend}\\
+   servi\c{c}o externo, chamado pela API; avisos de \textit{feedback} novo e
+   respostas ao cliente};
+
+% ----- ligacoes -----------------------------------------------------------
+\draw[liga] (cliente.south) -- node[rot, pos=0.55]{HTTPS} (cliente.south |- web.north);
+\draw[liga] (gestao.south)  -- node[rot, pos=0.55]{HTTPS} (gestao.south |- web.north);
+\draw[liga] (web.south) -- node[rot, pos=0.6]{HTTPS, JSON} (web.south |- api.north);
+
+\draw[liga]      (l1) -- (l2);
+\draw[ligatoken] (l2) -- (l3);
+\draw[ligatoken] (l3) -- (l4);
+\draw[ligatoken] (l4) -- (l5);
+\draw[liga]      (l5) -- (l6);
+
+% Caminho publico: sai do limite de requisicoes e chega as rotas sem passar
+% pela autenticacao nem pela autorizacao.
+\draw[ligapub] (l2.south east) -- ++(0.28,0) |- (l5.east);
+
+\draw[liga] (ret.south) -- ++(0,-0.35) -| (l6.east);
+
+\draw[liga] (l6.south) -- node[rot, pos=0.55]{SQL sobre TLS} (l6.south |- banco.north);
+\draw[liga] ($(api.south west)!0.78!(api.south east)$)
+            -- node[rot, pos=0.6]{HTTPS} (email.north);
+
+% ----- legenda ------------------------------------------------------------
+\draw[ligatoken] (0.1,-17.0) -- (1.1,-17.0);
+\node[anchor=west, inner sep=2pt] at (1.1,-17.0)
+  {caminho que exige \textit{token}};
+\draw[ligapub] (7.2,-17.0) -- (8.2,-17.0);
+\node[anchor=west, inner sep=2pt] at (8.2,-17.0)
+  {caminho p\'ublico, sem \textit{token}};
+
+\end{tikzpicture}

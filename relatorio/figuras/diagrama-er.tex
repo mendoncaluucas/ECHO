@@ -1,0 +1,123 @@
+% ============================================================================
+%  Figura: modelo de dados (diagrama entidade-relacionamento) da plataforma.
+%
+%  Gerado a partir de api/prisma/schema.prisma, e nao de docs/MODELO-DADOS.md,
+%  cujo diagrama esta desatualizado. 12 entidades e 12 relacionamentos.
+%  Os atributos mostrados sao os que identificam cada entidade e as chaves;
+%  a descricao de cada uma esta no quadro do apendice C.
+%
+%  Largura natural: ~15,0 cm, dentro dos 16 cm da mancha de texto.
+% ============================================================================
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  ent/.style={draw=black!60, fill=black!3, rounded corners=1pt, inner sep=3pt,
+              align=left, text width=3.5cm},
+  entestreita/.style={ent, text width=3.2cm},
+  rel/.style={draw=black!60, line width=0.5pt},
+  card/.style={fill=white, inner sep=1pt},
+  verb/.style={fill=white, inner sep=1.5pt, text=black!75}
+]
+
+% ----- coluna 1: estabelecimento e QR Code --------------------------------
+\node[entestreita] (vn) at (1.55,-0.9) {%
+  \textbf{Venue}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ nome};
+
+\node[entestreita] (ar) at (1.55,-4.3) {%
+  \textbf{Area}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ nome, ativo\\ venueId (FK)};
+
+\node[entestreita] (qr) at (1.55,-8.0) {%
+  \textbf{QRCode}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ token (UK)\\ ativo\\ areaId (FK)};
+
+% ----- coluna 2: manifestacao do cliente ----------------------------------
+\node[ent] (fb) at (6.6,-5.0) {%
+  \textbf{Feedback}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ tipo, status\\ comentario\\ anonimo\\ contatoNome\\ contatoEmail\\
+  venueId (FK)\\ areaId (FK)\\ tratadoPorId (FK)};
+
+\node[ent] (fr) at (6.6,-9.9) {%
+  \textbf{FeedbackRating}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ estrelas (1 a 5)\\ feedbackId (FK)\\ categoryId (FK)};
+
+\node[ent] (ct) at (6.6,-13.4) {%
+  \textbf{Category}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ nome (UK)};
+
+% ----- coluna 3: gestao ---------------------------------------------------
+\node[ent] (rp) at (12.3,-1.8) {%
+  \textbf{Resposta}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ texto\\ enviadaEm\\ feedbackId (FK)\\ autorId (FK)};
+
+\node[ent] (us) at (12.3,-6.1) {%
+  \textbf{User}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ nome, setor\\ email (UK)\\ senhaHash\\ papel\\ ativo};
+
+\node[ent] (nt) at (12.3,-10.2) {%
+  \textbf{Notification}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ lida\\ usuarioId (FK)\\ feedbackId (FK)};
+
+\node[ent] (au) at (12.3,-14.0) {%
+  \textbf{AuditLog}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ acao\\ entidade, entidadeId\\ usuarioId (FK)};
+
+% ----- entidades sem relacionamento --------------------------------------
+\node[anchor=north west, text width=4.2cm] (semrel) at (-0.1,-10.3)
+  {\textit{Sem relacionamento com as demais:}};
+\node[entestreita] (rpr) at (1.55,-12.6) {%
+  \textbf{RespostaPronta}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id (PK)\\ titulo (UK)\\ texto, ativo};
+\node[ent, text width=3.6cm] (cf) at (1.75,-15.5) {%
+  \textbf{Configuracao}\\[1pt]\textcolor{black!45}{\rule{\linewidth}{0.4pt}}\\[1pt]
+  id = sistema (PK)\\ duracaoSessaoHoras\\ prazos de reten\c{c}\~ao};
+\node[draw=black!45, dashed, rounded corners=2pt, inner sep=4pt,
+      fit=(semrel)(rpr)(cf)] {};
+
+% ----- relacionamentos ----------------------------------------------------
+% Coluna 1
+\draw[rel] (vn.south) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N}
+           node[verb,right,pos=0.5]{possui} (ar.north);
+\draw[rel] (ar.south) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N}
+           node[verb,right,pos=0.5]{identifica} (qr.north);
+
+% Coluna 1 -> coluna 2
+\draw[rel] (vn.east) -- node[card,pos=0.15]{1}
+           node[verb,above,pos=0.55]{recebe} (vn.east -| fb.north)
+           -- node[card,pos=0.8]{N} (fb.north);
+\draw[rel] (ar.east) -- node[card,pos=0.3]{0..1} node[card,pos=0.74]{N}
+           node[verb,above,pos=0.5]{origem} (ar.east -| fb.west);
+
+% Coluna 2
+\draw[rel] (fb.south) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N}
+           node[verb,right,pos=0.5]{cont\'em} (fr.north);
+\draw[rel] (ct.north) -- node[card,pos=0.25]{1} node[card,pos=0.75]{N}
+           node[verb,right,pos=0.5]{avaliada em} (fr.south);
+
+% Coluna 2 -> coluna 3
+\draw[rel] (fb.north east) -- node[card,pos=0.16]{1} node[card,pos=0.84]{N}
+           node[verb,above,pos=0.5]{recebe} (fb.north east -| rp.west);
+\draw[rel] (fb.east) -- node[card,pos=0.16]{N} node[card,pos=0.84]{0..1}
+           node[verb,above,pos=0.5]{trata} (fb.east -| us.west);
+\draw[rel] (fb.south east) -- node[card,pos=0.1]{1} (9.45,-7.45) --
+           node[verb,left,pos=0.5]{dispara} (9.45,-10.2) --
+           node[card,pos=0.93]{N} (nt.west);
+
+% Coluna 3
+\draw[rel] (rp.south) -- node[card,pos=0.25]{N} node[card,pos=0.75]{1}
+           node[verb,right,pos=0.5]{escrita por} (us.north);
+\draw[rel] (nt.north) -- node[card,pos=0.25]{N} node[card,pos=0.75]{1}
+           node[verb,right,pos=0.5]{recebe} (us.south);
+\draw[rel] (us.east) -- node[card,pos=0.05]{0..1} (14.8,-6.1) --
+           node[verb,sloped,above,pos=0.5]{registra} (14.8,-14.0) --
+           node[card,pos=0.96]{N} (au.east);
+
+% ----- leitura da cardinalidade -------------------------------------------
+\node[anchor=north west, text width=15.2cm, align=left] at (-0.15,-17.3)
+  {Leitura da cardinalidade: \textbf{1} --- exatamente um;
+   \textbf{0..1} --- nenhum ou um; \textbf{N} --- v\'arios.
+   PK: chave prim\'aria; FK: chave estrangeira; UK: restri\c{c}\~ao de
+   unicidade.};
+
+\end{tikzpicture}

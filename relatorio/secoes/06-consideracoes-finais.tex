@@ -1,74 +1,97 @@
 % ============================================================================
 % 6 CONSIDERAÇÕES FINAIS - AUTOAVALIAÇÃO DO PAC EXTENSIONISTA
 %
-% ATENÇÃO: o modelo da disciplina pede EXATAMENTE CINCO PARÁGRAFOS, um para
-% cada questão norteadora. Os cinco são juízos da equipe sobre a própria
-% experiência e não podem ser escritos por outra pessoa.
-%
-% Os rótulos em negrito abaixo existem só para orientar o preenchimento.
-% DEPOIS DE ESCREVER OS CINCO PARÁGRAFOS, APAGAR OS RÓTULOS: o modelo pede
-% cinco parágrafos corridos, sem subtítulos.
+% Cinco parágrafos corridos, um para cada questão norteadora do modelo, sem
+% subtítulos. O conteúdo foi definido pela equipe:
+%   Q1 objetivo alcançado parcialmente
+%   Q2 fortes: protótipo validado antes do código, LGPD desde a concepção,
+%      plataforma publicada e funcional
+%   Q2 frágeis: ausência de método formal, concentração do trabalho de código,
+%      testes de interface tardios
 % ============================================================================
 
 \section{CONSIDERAÇÕES FINAIS -- AUTOAVALIAÇÃO DO PAC EXTENSIONISTA}
 
-\subtitulosemnumero{Questão 1 -- O objetivo geral foi alcançado? Quais os
-principais resultados junto ao público beneficiado?}
+O objetivo geral foi alcançado parcialmente. A plataforma foi desenvolvida,
+publicada e opera de ponta a ponta: o cliente avalia pelo QR Code da mesa sem
+aplicativo e sem cadastro, a manifestação chega classificada à gestão, e os
+perfis de coordenação, gerência e administração acompanham, tratam e respondem
+pelas telas que o projeto entregou. O que não se cumpriu foi o alcance junto ao
+público beneficiado: até o encerramento deste relatório os QR Codes não haviam
+sido afixados no salão do Restaurante Sinuelo, e as manifestações registradas na
+base publicada são de demonstração e de teste da própria equipe. A plataforma
+está pronta para receber o cliente real; o cliente real ainda não a usou. Essa
+distinção é o que impede a equipe de declarar o objetivo integralmente
+alcançado, e ela não decorre de falha técnica, e sim de o projeto ter chegado ao
+fim do semestre antes de chegar ao salão.
 
-\begin{blocopendente}
-Responder à luz do objetivo geral enunciado na seção 3.1, que fala em
-desenvolver a plataforma e entregar à gestão as manifestações organizadas, e não
-em operá-la no salão. Com a plataforma publicada, funcional e integrada ponta a
-ponta, a parte de desenvolvimento se sustenta; o que define a resposta é o
-alcance junto ao público. ``Alcançado parcialmente'' é resposta legítima e bem
-avaliada quando justificada. Dizer ``alcançado'' sem que o sistema tenha sido
-usado por clientes reais no restaurante é o risco a evitar.
-\end{blocopendente}
+Três pontos fortes se sustentam na evidência do projeto. O primeiro é ter
+validado um protótipo de alta fidelidade com a gestão do restaurante antes de
+escrever o código de produção, o que converteu discussão de requisito em
+decisão tomada e evitou retrabalho nas telas que o cliente efetivamente usaria.
+O segundo é ter tratado a proteção de dados desde a concepção, e não como
+ajuste final: o anonimato é o padrão do formulário, a retenção tem prazo
+parametrizável e rotina própria, a auditoria registra vinte e quatro ações e a
+página de privacidade lê da própria configuração em vez de repetir um texto
+fixo. O terceiro é ter entregue uma plataforma publicada e funcional, com 543
+casos de teste automatizados, integração contínua aprovada em todas as
+incorporações e três serviços integrados em produção. Os pontos frágeis são de
+mesma ordem de importância. A equipe não adotou método formal algum, e a
+ausência de cerimônia, de estimativa e de quadro de tarefas custou
+previsibilidade: o escopo foi sendo ajustado pela demanda, e o descompasso entre
+escopo e calendário virou o principal risco da reta final. O trabalho de código
+concentrou-se em poucas mãos, o que acelerou a entrega e, em contrapartida,
+deixou o conhecimento do sistema mal distribuído pela equipe. E os testes da
+interface de usuário só chegaram em outubro, quando boa parte das telas já
+estava escrita, de modo que durante meses a camada que o cliente vê avançou sem
+rede de segurança.
 
-\subtitulosemnumero{Questão 2 -- Quais foram os pontos fortes e os pontos
-frágeis do PAC?}
+As três fragilidades admitem correção concreta. Contra a ausência de método, a
+medida não é adotar Scrum por adotar, e sim fixar o mínimo que faltou: uma
+reunião semanal com data marcada, uma lista pública de tarefas com responsável
+e prazo, e uma revisão de escopo a cada quinze dias contra o calendário da
+disciplina; o sinal de que funcionou é a equipe saber, em qualquer semana, o que
+não vai caber. Contra a concentração do código, a medida é distribuir por
+subsistema desde a primeira semana, com cada integrante responsável por uma
+área e obrigação de revisar a incorporação de outro antes do aceite, de modo que
+a revisão deixe de ser formalidade e passe a ser o mecanismo que espalha o
+conhecimento; o sinal de que funcionou é o histórico de versionamento mostrar
+contribuição distribuída, e não a concentração que este projeto registrou.
+Contra os testes tardios, a medida é tratar o teste da interface como parte da
+definição de pronto desde a primeira tela, com a integração contínua recusando
+a incorporação que reduza a cobertura; o sinal de que funcionou é não existir
+tela entregue sem teste correspondente na mesma semana.
 
-\begin{blocopendente}
-O modelo pede os dois, e uma resposta só com pontos fortes conta contra. Entre
-os candidatos a ponto forte estão o parceiro real com pedidos próprios, a
-validação do protótipo antes de escrever o código de produção, a proteção de
-dados tratada desde a concepção e não no fim, a suíte de testes verificada por
-sabotagem deliberada e a plataforma efetivamente publicada. Entre os candidatos
-a ponto frágil estão a ausência de método formal e a consequente falta de
-previsibilidade de prazo, a concentração do trabalho de código, os testes da
-interface que só chegaram em outubro, a dependência da agenda do restaurante e os
-itens de segurança que permaneceram abertos no fechamento. Escolher os que a
-equipe de fato reconhece.
-\end{blocopendente}
+Os aprendizados técnicos foram densos e vieram da necessidade, não do roteiro.
+A equipe implementou autenticação por token com controle de acesso por papel,
+modelou um banco relacional com migrações versionadas, escreveu testes de
+integração contra banco real em vez de simulação, configurou integração contínua
+com proteção do ramo principal e publicou o sistema em três serviços distintos
+que precisam conhecer o endereço um do outro para funcionar. Aprendeu também a
+traduzir exigência legal em decisão de código, que é coisa diferente de citar a
+lei: anonimato padrão, prazo de retenção configurável e registro de auditoria
+são artigos da Lei Geral de Proteção de Dados escritos em esquema de banco. Os
+aprendizados não técnicos pesaram igual. Negociar escopo com quem vai usar o
+sistema, decidir contra um pedido do cliente e ter de explicar o motivo, e
+sustentar uma decisão técnica diante do orientador são situações que não
+aparecem em exercício de sala. As dificuldades foram proporcionais: conciliar a
+agenda de seis pessoas com disciplinas e trabalho, manter o avanço sem um
+método que organizasse a fila, depender da disponibilidade do restaurante para
+validar, e conviver com as limitações do plano gratuito de hospedagem, cuja
+instância hiberna e devolve a primeira resposta em cerca de vinte segundos,
+justamente para um produto em que quem espera está sentado à mesa.
 
-\subtitulosemnumero{Questão 3 -- Como corrigir os pontos frágeis em próximas
-edições?}
-
-\begin{blocopendente}
-Responder ponto a ponto o que foi dito na questão 2, na mesma ordem. Resposta
-genérica do tipo ``melhorar a organização da equipe'' não é aceita. Para cada
-fragilidade, indicar a medida concreta: quem faria, quando no cronograma e como
-se saberia que funcionou.
-\end{blocopendente}
-
-\subtitulosemnumero{Questão 4 -- Quais foram os principais aprendizados e as
-principais dificuldades?}
-
-\begin{blocopendente}
-Os aprendizados técnicos estão à mão: autenticação com token e controle de
-acesso por papel, modelagem relacional com migrações, teste de integração contra
-banco real, integração contínua com proteção de ramo, publicação em três
-serviços distintos e tradução de exigência legal em decisão de código. Os
-aprendizados não técnicos contam igual num PAC extensionista: negociar escopo com
-quem paga a conta, decidir contra um pedido do cliente e ter de explicar por quê,
-e sustentar decisão técnica diante do orientador. Registrar também as
-dificuldades reais, inclusive as de coordenação.
-\end{blocopendente}
-
-\subtitulosemnumero{Questão 5 -- Como foi a experiência do PAC enquanto equipe?}
-
-\begin{blocopendente}
-Seis integrantes. Descrever como o trabalho foi dividido na prática, como a
-comunicação funcionou, que conflitos apareceram e como foram resolvidos. Dizer
-``a equipe funcionou bem'' e parar aí é a resposta que o modelo recusa.
-\end{blocopendente}
+Enquanto equipe, o PAC foi conduzido de maneira informal e sem atribuição de
+papéis fixos. Não houve divisão declarada de responsabilidades: as tarefas eram
+assumidas conforme surgiam e conforme a disponibilidade de cada integrante, e
+os seis participaram em alguma frente, entre desenvolvimento, discussão de
+requisitos, verificação do que era entregue, documentação e preparação das
+apresentações. A comunicação acompanhou esse formato, acontecendo por demanda e
+tendo como referência de calendário os encontros com o professor orientador, em
+que o produto era apresentado no estado em que estava e de onde saíam os
+ajustes do ciclo seguinte. O arranjo teve o mérito de não travar o avanço em
+espera por aprovação, e o custo já reconhecido de concentrar o conhecimento do
+sistema. A leitura que a equipe faz, olhando para trás, é que a informalidade
+funcionou enquanto o escopo era pequeno e cobrou caro quando o projeto cresceu,
+e que o que faltou não foi disposição, e sim um combinado explícito de quem
+cuidaria de quê.

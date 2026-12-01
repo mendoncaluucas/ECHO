@@ -70,14 +70,28 @@ Manter a identidade própria do Echo, em vez de replicar a do Sinuelo, foi
 decisão tomada depois da validação, e contraria um dos pedidos do cliente; o
 motivo e a consequência estão registrados no Quadro~\ref{quad:validacao}.
 
-\figurapendente{Figura 1 -- Fluxo do cliente no protótipo validado}{Capturar
-as três etapas da tela do cliente (identificação da área pelo QR Code,
-avaliação por categoria e confirmação de envio) em largura de celular, 375
-px.}
+\begin{figure}[H]
+\caption{As três etapas do formulário aberto pelo QR Code da mesa}
+\label{fig:fluxo-cliente}
+\centering
+\includegraphics[width=\textwidth]{figuras/fluxo-cliente.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
 
-\figurapendente{Figura 2 -- Painel do gerente}{Capturar o painel de
-indicadores com os gráficos de nota por categoria e a distribuição por
-status.}
+A primeira etapa pede as notas por categoria e traduz cada nota em palavra, de
+modo que o cliente confirme o que marcou sem precisar contar estrelas. A
+segunda classifica a manifestação em elogio, sugestão ou reclamação e abre
+espaço para o texto livre, sempre opcional. A terceira é a que carrega a
+decisão de projeto mais importante: o anonimato é o padrão, e o contato só é
+pedido a quem escolhe receber resposta.
+
+\begin{figure}[H]
+\caption{Painel do gerente com os indicadores do período}
+\label{fig:painel-gerente}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-dashboard.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
 
 A sessão de validação com o Restaurante Sinuelo ocorreu em junho de 2026 e
 produziu sete pedidos de ajuste. Cinco deles entraram na implementação como
@@ -152,10 +166,19 @@ TypeScript, React Router para as rotas e Recharts para os gráficos. Os dois
 projetos compilam com verificação estrita de tipos, o que significa que nenhum
 valor possivelmente nulo atravessa a fronteira sem tratamento explícito.
 
-\figurapendente{Figura 3 -- Arquitetura da plataforma Echo}{Desenhar o
-diagrama com o navegador do cliente, a interface de usuário publicada na
-Vercel, a API no Render, o banco PostgreSQL no Neon e o serviço de e-mail,
-indicando os protocolos entre eles.}
+A Figura~\ref{fig:arquitetura} mostra o caminho que uma requisição percorre,
+das duas portas de entrada até o banco de dados, e separa o que é público do
+que exige token.
+
+\begin{figure}[H]
+\caption{Arquitetura da plataforma Echo}
+\label{fig:arquitetura}
+\centering
+\singlespacing
+\input{figuras/fig-arquitetura}
+\fonteilust{Elaborado pelos autores a partir do código e da documentação de
+publicação do projeto.}
+\end{figure}
 
 O modelo de dados chegou ao encerramento com 12 entidades, 5 enumerações e 15
 migrações aplicadas em sequência. A manifestação do cliente é o centro: cada
@@ -242,10 +265,19 @@ confirmação de envio. A validação do código do QR acontece na abertura do
 formulário, de modo que um código desativado não permite nem começar o
 preenchimento.
 
-\figurapendente{Figura 4 -- Modelo de dados da plataforma}{Gerar o diagrama
-entidade-relacionamento atualizado a partir do esquema do Prisma. O diagrama
-versionado no projeto está desatualizado: não inclui as entidades de resposta,
-resposta pronta e configuração.}
+A Figura~\ref{fig:modelo-dados} apresenta o modelo de dados que chegou ao
+encerramento, gerado a partir do esquema do banco. A descrição de cada
+entidade e os valores das enumerações estão no Apêndice C.
+
+\begin{figure}[H]
+\caption{Modelo de dados da plataforma Echo}
+\label{fig:modelo-dados}
+\centering
+\singlespacing
+\input{figuras/diagrama-er}
+\fonteilust{Elaborado pelos autores a partir do esquema do banco de dados do
+projeto.}
+\end{figure}
 
 O trabalho avançou em marcos sucessivos, e cada um deles corresponde a um
 conjunto de PRs. A regra de trabalho foi um PR por item do plano, com
@@ -338,27 +370,23 @@ estimativa registrada, a equipe não teve previsibilidade de prazo, e o próprio
 roteiro do projeto anotou o descompasso entre escopo e calendário como o
 primeiro risco da reta final.
 
-\pendente{Descrever o ritmo de trabalho que o repositório não registra: com
-que frequência a equipe se reunia, como as tarefas eram distribuídas e se
-houve apresentações intermediárias ao professor orientador. O projeto não
-guarda ata, quadro de tarefas nem menção a cerimônia de método ágil, de modo
-que esta é a única parte da seção 4 que não se sustenta no versionamento.}
+O ritmo de trabalho acompanhou a demanda. A equipe não manteve reuniões em
+intervalo fixo nem quadro de tarefas: cada frente avançava conforme o que
+estava em aberto, e a referência de calendário eram os encontros com o
+professor orientador, em que a plataforma era apresentada no estado em que
+estava. Desses encontros saíam os questionamentos e os ajustes a implementar,
+que organizavam o ciclo seguinte. Na prática, foi o orientador que exerceu o
+papel de cadência que um método formal teria dado.
 
-A divisão do trabalho foi organizada por função, e não por volume de código.
-Houve responsáveis pelo desenvolvimento da API, pelo desenvolvimento da
-interface de usuário, pela modelagem e administração do banco de dados, pela
-documentação técnica, pelo relacionamento com o Restaurante Sinuelo, pela
-verificação e validação do que era entregue e pela preparação das
-apresentações. O código registra essa atribuição em comentário de propriedade
-nos módulos de autenticação, ocorrências, auditoria, configurações, métricas,
-notificações, retenção e usuários.
-
-\pendente{Confirmar qual integrante assumiu cada uma dessas funções:
-desenvolvimento da API, desenvolvimento da interface de usuário, modelagem e
-administração do banco, documentação técnica, relacionamento com o Sinuelo,
-verificação e validação, e apresentações. Vale registrar também quem é a
-pessoa citada na documentação do modelo de dados como parte do time de banco e
-que não consta da lista de integrantes do projeto.}
+A divisão do trabalho também não foi formalizada. Não houve atribuição de
+papéis fixos, com uma pessoa responsável pela API, outra pela interface e
+assim por diante; as tarefas eram assumidas conforme surgiam e conforme a
+disponibilidade de cada integrante no momento. Todos os seis participaram do
+projeto e contribuíram em alguma frente, entre desenvolvimento, discussão de
+requisitos, verificação do que era entregue, documentação e preparação das
+apresentações. Essa informalidade teve o mérito de não travar o avanço em
+espera por aprovação, e o custo de deixar o conhecimento desigualmente
+distribuído, ponto que a seção 6 retoma.
 
 \subsection{QUALIDADE, SEGURANÇA, PUBLICAÇÃO E PROTEÇÃO DE DADOS}
 

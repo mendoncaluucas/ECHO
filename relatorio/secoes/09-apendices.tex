@@ -9,11 +9,76 @@
 \subtitulosemnumero{APÊNDICE A -- Instrumento de avaliação aplicado ao público
 beneficiado}
 
-\begin{blocopendente}
-Transcrever aqui, na íntegra, a ficha ou o roteiro usado na coleta descrita na
-seção 5. Se a coleta foi por entrevista, transcrever o roteiro de perguntas. Se
-não houve instrumento, excluir este apêndice.
-\end{blocopendente}
+O instrumento a seguir foi elaborado pela equipe para registrar a percepção do
+público beneficiado sobre o significado social e educativo do projeto. É
+composto de uma parte em escala de concordância de cinco pontos, com dez
+afirmações, e de uma parte aberta, com cinco questões. A aplicação prevê o
+registro de quem responde, do cargo, da data e da forma de aplicação.
+
+\begin{quadro}[H]
+\caption{Parte 1 do instrumento -- escala de concordância}
+\label{quad:instrumento-escala}
+\centering
+\corpoquadro
+\begin{tabular}{|c|J{10.2cm}|c|c|c|c|c|}
+\hline
+\textbf{\#} & \textbf{Afirmação} & \textbf{1} & \textbf{2} & \textbf{3} &
+\textbf{4} & \textbf{5} \\
+\hline
+1 & O problema que o projeto se propôs a resolver é um problema real do
+estabelecimento. & & & & & \\
+\hline
+2 & A equipe compreendeu como o estabelecimento funciona no dia a dia. & & & & &
+\\
+\hline
+3 & A equipe ouviu o que foi pedido e levou os pedidos em consideração. & & & &
+& \\
+\hline
+4 & A solução entregue é adequada à realidade do estabelecimento. & & & & & \\
+\hline
+5 & O sistema é simples o bastante para a equipe do restaurante usar sem ajuda
+externa. & & & & & \\
+\hline
+6 & O cuidado com os dados dos clientes, como anonimato e prazo de exclusão, foi
+explicado de forma clara. & & & & & \\
+\hline
+7 & O projeto pode melhorar o atendimento prestado aos clientes. & & & & & \\
+\hline
+8 & A parceria com a universidade trouxe benefício ao estabelecimento. & & & & &
+\\
+\hline
+9 & Percebi que os estudantes aprenderam com a experiência de trabalhar com um
+cliente real. & & & & & \\
+\hline
+10 & Eu aceitaria participar de outro projeto com estudantes da universidade. & &
+& & & \\
+\hline
+\end{tabular}
+\notailust{1 significa discordo totalmente; 2, discordo; 3, indiferente; 4,
+concordo; e 5, concordo totalmente.}
+\fonteilust{Elaborado pelos autores.}
+\end{quadro}
+
+Parte 2 do instrumento, de respostas abertas:
+
+\begin{enumerate}
+  \setcounter{enumi}{10}
+  \item Antes do projeto, como o estabelecimento ficava sabendo da opinião dos
+        clientes? O que acontecia quando alguém não gostava de alguma coisa?
+  \item O que mudou, ou o que pode mudar, na relação do estabelecimento com o
+        cliente a partir deste projeto?
+  \item Na sua opinião, o que os estudantes aprenderam trabalhando neste
+        projeto? Houve algo que você ensinou a eles sobre o funcionamento do
+        negócio?
+  \item O que faltou, o que incomodou ou o que você faria diferente?
+  \item Alguma observação que você queira registrar e que não foi perguntada
+        aqui?
+\end{enumerate}
+
+\pendente{Confirmar a data de aplicação, quem respondeu e de que forma, e
+inserir as respostas na seção 5. Enquanto o instrumento não for aplicado, este
+apêndice documenta o instrumento elaborado, e não uma coleta realizada --- a
+seção 5 precisa dizer isso com todas as letras.}
 
 \subtitulosemnumero{APÊNDICE B -- Roteiro das reuniões com o Restaurante
 Sinuelo}
@@ -25,25 +90,346 @@ validação do protótipo, com as datas de cada encontro.
 
 \subtitulosemnumero{APÊNDICE C -- Modelo de dados da plataforma}
 
-\begin{blocopendente}
-Inserir o diagrama entidade-relacionamento atualizado, gerado a partir do
-esquema do banco, com a lista das 12 entidades e das 5 enumerações. O diagrama
-versionado no projeto está desatualizado e não inclui as entidades de resposta,
-resposta pronta e configuração.
-\end{blocopendente}
+O diagrama a seguir foi gerado a partir do esquema do banco versionado no
+projeto, e não do diagrama de apoio que acompanha a documentação, que havia
+ficado para trás. São 12 entidades e 12 relacionamentos. Duas entidades não se
+ligam a nenhuma outra: a de modelos de resposta e a de configuração, que é uma
+linha única.
+
+\begin{figure}[H]
+\caption{Diagrama entidade-relacionamento da plataforma Echo}
+\label{fig:er-apendice}
+\centering
+\singlespacing
+\input{figuras/diagrama-er}
+\fonteilust{Elaborado pelos autores a partir do esquema do banco de dados do
+projeto.}
+\end{figure}
+
+\begin{quadro}[H]
+\caption{Entidades do modelo de dados}
+\label{quad:entidades}
+\centering
+\corpoquadro
+\begin{tabular}{|J{3.2cm}|J{10.6cm}|}
+\hline
+\textbf{Entidade} & \textbf{O que guarda} \\
+\hline
+User & Pessoa da equipe de gestão que faz login. É desativada, nunca apagada,
+para que as tratativas já registradas continuem mostrando quem agiu. \\
+\hline
+Venue & O restaurante atendido pela plataforma. \\
+\hline
+Area & Mesa, salão ou setor do restaurante. O nome é único dentro do mesmo
+restaurante. \\
+\hline
+QRCode & Código impresso que aponta para uma área. O token é único e pode ser
+desativado sem afetar os demais. \\
+\hline
+Category & Categoria avaliada pelo cliente, como atendimento, higiene ou
+alimento. \\
+\hline
+Feedback & Manifestação enviada pelo cliente: tipo, comentário, indicador de
+anonimato, contato de quem pediu retorno, situação da tratativa, quem tratou e
+quando. \\
+\hline
+FeedbackRating & Nota de 1 a 5 de uma categoria dentro de uma manifestação, uma
+por categoria avaliada. \\
+\hline
+Resposta & Resposta da equipe ao cliente, enviada por e-mail pela plataforma e
+guardada para que a equipe veja o que já foi dito. \\
+\hline
+RespostaPronta & Modelo de resposta cadastrado pelo administrador, que a equipe
+escolhe e ajusta antes de enviar. \\
+\hline
+Notification & Aviso de manifestação nova, com uma linha por destinatário, de
+modo que a leitura de uma pessoa não apaga o aviso das outras. \\
+\hline
+Configuracao & Linha única com os parâmetros operacionais: duração da sessão e
+prazos de retenção de contato, comentário e notificação. \\
+\hline
+AuditLog & Registro de quem fez o quê, sobre qual registro e quando. Só cresce:
+nenhuma rota edita ou apaga linha. \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores a partir do esquema do banco de dados do
+projeto.}
+\end{quadro}
+
+\begin{quadro}[H]
+\caption{Enumerações do modelo de dados}
+\label{quad:enumeracoes}
+\centering
+\corpoquadro
+\begin{tabular}{|J{3.2cm}|J{10.6cm}|}
+\hline
+\textbf{Enumeração} & \textbf{Valores} \\
+\hline
+Papel & COORDENADOR, GERENTE, ADMINISTRADOR. \\
+\hline
+TipoFeedback & ELOGIO, SUGESTAO, RECLAMACAO. \\
+\hline
+StatusOcorrencia & PENDENTE, EM\_ANDAMENTO, RESOLVIDO. \\
+\hline
+AvisoPorEmail & NENHUM, RECLAMACOES, TODOS. Define quais manifestações novas
+chegam também por e-mail a cada pessoa, além do aviso na tela. \\
+\hline
+AcaoAuditoria & LOGIN, SENHA\_ALTERADA, SENHA\_REDEFINIDA, USUARIO\_CRIADO,
+USUARIO\_EDITADO, USUARIO\_DESATIVADO, USUARIO\_REATIVADO, AREA\_CRIADA,
+AREA\_RENOMEADA, AREA\_DESATIVADA, AREA\_REATIVADA, QRCODE\_GERADO,
+QRCODE\_DESATIVADO, QRCODE\_REATIVADO, OCORRENCIA\_STATUS,
+CONFIGURACAO\_ALTERADA, RETENCAO\_APLICADA, DADOS\_DO\_TITULAR\_APAGADOS,
+AVISO\_POR\_EMAIL\_ALTERADO, RESPOSTA\_ENVIADA, RESPOSTA\_PRONTA\_CRIADA,
+RESPOSTA\_PRONTA\_EDITADA, RESPOSTA\_PRONTA\_DESATIVADA,
+RESPOSTA\_PRONTA\_REATIVADA (24 valores). \\
+\hline
+\end{tabular}
+\fonteilust{Elaborado pelos autores a partir do esquema do banco de dados do
+projeto.}
+\end{quadro}
 
 \subtitulosemnumero{APÊNDICE D -- Contrato da interface de programação (API)}
 
-\begin{blocopendente}
-Anexar a versão consolidada do contrato da API, com os 38
-endpoints documentados, ou um resumo em quadro com método, caminho, perfil
-exigido e descrição de cada um.
-\end{blocopendente}
+O quadro a seguir resume os 39 \textit{endpoints} da API em funcionamento no
+encerramento do projeto: os 38 descritos no contrato versionado no projeto,
+mais a rota de verificação de disponibilidade, que existe no código e não
+estava no documento. Sete deles são públicos, no sentido de não exigirem token;
+os 32 restantes exigem. Todos ficam sob o mesmo endereço base, e os caminhos
+abaixo já o incluem.
+
+Na coluna de perfil, ``público'' significa sem token, e essas rotas continuam
+sujeitas ao limite de requisições; ``gestão'' reúne os papéis de coordenador,
+gerente e administrador; ``autenticado'' aceita qualquer um dos três papéis.
+
+\begingroup
+\corpoquadro
+\setlength{\LTpre}{\baselineskip}
+\setlength{\LTpost}{0pt}
+% O longtable numera a legenda pelo \LTcaptype, que nasce como "table". Sem a
+% troca abaixo, este quadro sairia com a numeracao das tabelas.
+\def\LTcaptype{quadro}
+\begin{longtable}{|J{1.5cm}|J{5.2cm}|J{2.6cm}|J{4.7cm}|}
+\captionsetup{type=quadro}
+\caption{Endpoints da API da plataforma Echo}\label{quad:endpoints}\\
+\hline
+\textbf{Método} & \textbf{Caminho} & \textbf{Perfil exigido} &
+\textbf{O que faz} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Quadro \thequadro{} -- continuação}} \\
+\hline
+\textbf{Método} & \textbf{Caminho} & \textbf{Perfil exigido} &
+\textbf{O que faz} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+\multicolumn{4}{|l|}{\textbf{Público}} \\*
+\hline
+GET & \nolinkurl{/api/health} & Público &
+Verificação de que o serviço está no ar. \\
+\hline
+GET & \nolinkurl{/api/public/venue/:qrToken} & Público &
+Resolve o QR Code e devolve restaurante, área, categorias e prazos de
+retenção. \\
+\hline
+GET & \nolinkurl{/api/public/privacidade} & Público &
+Prazos de retenção, para a página de privacidade. \\
+\hline
+POST & \nolinkurl{/api/public/feedback} & Público &
+Grava a manifestação do cliente e gera os avisos à equipe. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Autenticação}} \\*
+\hline
+POST & \nolinkurl{/api/auth/login} & Público &
+Autentica a pessoa da gestão e devolve o token. \\
+\hline
+PATCH & \nolinkurl{/api/auth/senha} & Autenticado &
+Troca da própria senha; derruba as demais sessões. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Ocorrências e respostas ao cliente}} \\*
+\hline
+GET & \nolinkurl{/api/occurrences} & Gestão &
+Lista paginada das manifestações, com filtros de situação, tipo, área e
+período. \\
+\hline
+GET & \nolinkurl{/api/occurrences/:id} & Gestão &
+Detalhe da ocorrência, com notas, contato e respostas já enviadas. \\
+\hline
+PATCH & \nolinkurl{/api/occurrences/:id} & Gestão &
+Muda a situação e registra quem tratou e quando. \\
+\hline
+POST & \nolinkurl{/api/occurrences/:id/respostas} & Gestão &
+Responde ao cliente por e-mail e guarda o texto enviado. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Áreas e categorias}} \\*
+\hline
+GET & \nolinkurl{/api/areas} & Público &
+Lista as áreas cadastradas. \\
+\hline
+POST & \nolinkurl{/api/areas} & Administrador &
+Cadastra uma área no restaurante. \\
+\hline
+PATCH & \nolinkurl{/api/areas/:id} & Administrador &
+Renomeia, ativa ou desativa a área. \\
+\hline
+GET & \nolinkurl{/api/categorias} & Gestão &
+Lista as categorias de avaliação, para os filtros da gestão. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{QR Codes}} \\*
+\hline
+POST & \nolinkurl{/api/qrcodes} & Administrador &
+Gera o código de uma área e devolve o token e o endereço. \\
+\hline
+GET & \nolinkurl{/api/qrcodes} & Gestão &
+Lista os códigos, ativos primeiro. \\
+\hline
+PATCH & \nolinkurl{/api/qrcodes/:id} & Administrador &
+Desativa ou reativa um código. \\
+\hline
+GET & \nolinkurl{/api/qrcodes/:token/imagem} & Público &
+Imagem do código, em PNG ou em SVG. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Respostas prontas}} \\*
+\hline
+GET & \nolinkurl{/api/respostas-prontas} & Gestão &
+Lista os modelos ativos. \\
+\hline
+POST & \nolinkurl{/api/respostas-prontas} & Administrador &
+Cadastra um modelo de resposta. \\
+\hline
+PATCH & \nolinkurl{/api/respostas-prontas/:id} & Administrador &
+Edita, desativa ou reativa um modelo. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Métricas e relatórios}} \\*
+\hline
+GET & \nolinkurl{/api/metrics} & Gestão &
+Indicadores do período para o painel. \\
+\hline
+GET & \nolinkurl{/api/metrics/relatorio} & Gestão &
+Série mês a mês e resumo por setor, para o relatório histórico. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Usuários}} \\*
+\hline
+GET & \nolinkurl{/api/users} & Administrador &
+Lista a equipe de gestão, ativos e inativos. \\
+\hline
+POST & \nolinkurl{/api/users} & Administrador &
+Cria uma pessoa na gestão. \\
+\hline
+PATCH & \nolinkurl{/api/users/:id} & Administrador &
+Edita nome, e-mail, papel, setor e situação. \\
+\hline
+PATCH & \nolinkurl{/api/users/:id/senha} & Administrador &
+Redefine a senha de alguém e derruba as sessões. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Notificações}} \\*
+\hline
+GET & \nolinkurl{/api/notifications} & Autenticado &
+Avisos de quem está logado. \\
+\hline
+GET & \nolinkurl{/api/notifications/contagem} & Autenticado &
+Número de avisos não lidos. \\
+\hline
+PATCH & \nolinkurl{/api/notifications/:id} & Autenticado &
+Marca um aviso como lido ou não lido. \\
+\hline
+POST & \nolinkurl{/api/notifications/marcar-todas-lidas} & Autenticado &
+Marca como lidos todos os avisos de quem pediu. \\
+\hline
+GET & \nolinkurl{/api/notifications/preferencias} & Autenticado &
+Quais avisos chegam também por e-mail. \\
+\hline
+PATCH & \nolinkurl{/api/notifications/preferencias} & Autenticado &
+Muda os próprios avisos por e-mail. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Configurações}} \\*
+\hline
+GET & \nolinkurl{/api/configuracoes} & Administrador &
+Duração da sessão e prazos de retenção em vigor. \\
+\hline
+PATCH & \nolinkurl{/api/configuracoes} & Administrador &
+Altera a duração da sessão e os prazos de retenção. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Auditoria}} \\*
+\hline
+GET & \nolinkurl{/api/audit} & Administrador &
+Log de quem fez o quê, do mais recente ao mais antigo. \\
+\hline
+
+\multicolumn{4}{|l|}{\textbf{Retenção de dados (LGPD)}} \\*
+\hline
+GET & \nolinkurl{/api/retencao/previa} & Administrador &
+Mostra o que sairia se a retenção rodasse agora. \\
+\hline
+POST & \nolinkurl{/api/retencao/aplicar} & Administrador &
+Aplica os prazos de retenção na hora. \\
+\hline
+POST & \nolinkurl{/api/retencao/titular} & Administrador &
+Apaga os dados de um cliente que pediu, por e-mail informado. \\
+\end{longtable}
+\fonteilust{Elaborado pelos autores a partir do contrato da API e do código do
+projeto.}
+\endgroup
 
 \subtitulosemnumero{APÊNDICE E -- Capturas de tela da plataforma em produção}
 
-\begin{blocopendente}
-Reunir as capturas das 17 telas, ou de uma seleção delas, feitas no ambiente
-publicado. Identificar cada captura com título acima, numeração sequencial de
-figura e a fonte abaixo.
-\end{blocopendente}
+As capturas a seguir foram feitas no ambiente publicado
+(\url{https://echo-ten-pied.vercel.app}) em 29 de novembro de 2026, com a base
+de dados de demonstração. A primeira reproduz a largura de tela de um
+telefone celular, que é como o cliente acessa o formulário.
+
+\begin{figure}[H]
+\caption{Formulário de avaliação aberto pelo QR Code da mesa}
+\centering
+\includegraphics[width=0.33\textwidth]{figuras/tela-formulario-cliente.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
+
+\begin{figure}[H]
+\caption{Painel de ocorrências do coordenador}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-ocorrencias.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
+
+\begin{figure}[H]
+\caption{Detalhe de uma ocorrência e registro da tratativa}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-tratativa.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
+
+\begin{figure}[H]
+\caption{Painel do gerente com os indicadores do período}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-dashboard.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
+
+\begin{figure}[H]
+\caption{Gestão dos QR Codes por mesa e por área}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-qrcodes.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}
+
+\begin{figure}[H]
+\caption{Log de auditoria com o registro de quem fez o quê}
+\centering
+\includegraphics[width=\textwidth]{figuras/tela-log-auditoria.jpg}
+\fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
+\end{figure}

@@ -256,6 +256,19 @@
 \RequirePackage{caption}
 \RequirePackage{newfloat}
 
+% Quadro que atravessa mais de uma folha (o contrato da API, no apendice D):
+% longtable, com o cabecalho repetido em cada folha.
+\RequirePackage{longtable}
+
+% Desenho das ilustracoes feitas pelos autores (arquitetura e modelo de dados).
+% As duas figuras vivem em figuras/fig-arquitetura.tex e figuras/diagrama-er.tex.
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, calc}
+
+% Unico tom de destaque das ilustracoes, usado so para marcar o caminho que
+% exige token. O resto do desenho e cinza.
+\definecolor{echoDestaque}{RGB}{31,78,121}
+
 \DeclareFloatingEnvironment[
   fileext=loq,
   listname={LISTA DE QUADROS},
