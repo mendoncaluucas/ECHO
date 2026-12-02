@@ -25,11 +25,13 @@ por razões distintas, o que delimitou o problema antes de qualquer linha de
 código. Sommerville (2018) trata esse exame do contexto de uso como parte do
 levantamento de requisitos, e não como etapa preliminar a ele.
 
-\pendente{Descrever o conteúdo das reuniões de levantamento: o que foi
-perguntado à gerência, que requisito saiu de cada resposta e como as respostas
-foram registradas. Datas, participantes e número de visitas vão na seção 2,
-que já os pede; aqui interessa o que se descobriu. O projeto guarda apenas a
-indicação de que o protótipo foi validado em junho de 2026.}
+O levantamento começou pelo relato da própria coordenação do restaurante, no
+contato inicial de março de 2026, e foi conduzido de forma remota, como
+descreve a seção 2. A questão trazida pelo parceiro não era a falta de um
+canal, e sim a falta de efetividade: a insatisfação só chegava à gestão depois
+da visita, pela avaliação pública na internet, quando já não havia o que fazer
+pelo cliente. Esse diagnóstico orientou o recorte do problema antes de
+qualquer decisão técnica.
 
 Do levantamento saíram requisitos que condicionaram todo o resto. A avaliação
 precisava ser feita por categoria, e não por nota única, porque higiene,
@@ -93,12 +95,16 @@ pedido a quem escolhe receber resposta.
 \fonteilust{Captura de tela da plataforma em produção, 29 nov. 2026.}
 \end{figure}
 
-A sessão de validação com o Restaurante Sinuelo ocorreu em junho de 2026 e
-produziu sete pedidos de ajuste. Cinco deles entraram na implementação como
-foram pedidos; um foi atendido de forma diferente e outro ficou declaradamente
-fora do escopo desta edição. O Quadro~\ref{quad:validacao} registra cada
-pedido e o que aconteceu com ele, inclusive onde a equipe decidiu contra o
-cliente.
+A sessão de validação com o Restaurante Sinuelo ocorreu em 17 de junho de 2026
+e está registrada em ata própria elaborada pela equipe. Dela saíram seis
+pedidos de ajuste. Três entraram na implementação como foram pedidos; um foi
+atendido em parte, na primeira das duas fases previstas pelo próprio
+restaurante; um foi atendido de forma diferente, com a concordância
+posterior do parceiro; e um ficou declaradamente fora do escopo desta edição.
+O Quadro~\ref{quad:validacao} registra cada pedido e o que aconteceu com ele.
+O aviso de nova manifestação à equipe de gestão, que também foi implementado,
+não consta da ata: é requisito do próprio roteiro do projeto, e por isso está
+descrito na subseção seguinte e não neste quadro.
 
 \begin{quadro}
 \caption{Pedidos do Restaurante Sinuelo na validação e situação no encerramento}
@@ -113,8 +119,10 @@ Avaliação de múltiplas categorias & Atendido &
 Modelado como manifestação com uma nota por categoria, o que permite acrescentar
 categorias sem alterar o formulário. \\
 \hline
-Respostas prontas na tratativa & Atendido &
-Modelos de resposta cadastrados pelo administrador, com ativação e desativação
+Apoio à redação da resposta ao cliente & Atendido em parte &
+O pedido previa modelos prontos ou reescrita automática do texto, com a
+reescrita situada pela própria ata como fase posterior. Foram entregues os
+modelos de resposta cadastrados pelo administrador, com ativação e desativação
 (PR \#41, 25/10). \\
 \hline
 Retorno ao cliente por e-mail & Atendido em duas etapas &
@@ -122,18 +130,17 @@ Primeiro o contato passou a aparecer no detalhe da ocorrência, para a equipe
 responder pelo próprio e-mail (PR \#24, 07/10); depois o envio passou a sair da
 própria plataforma (PR \#40, 25/10). \\
 \hline
-Notificações para a gestão & Atendido &
-Aviso dentro do sistema, com sino e contador (PR \#20, 06/10), e aviso por
-e-mail com preferência por pessoa (PR \#39, 25/10). \\
-\hline
 Ampliação dos gráficos & Atendido &
-Relatórios históricos com série mês a mês, comparação de notas e exportação em
-CSV e PDF (PRs \#21 e \#30). \\
+Gráfico de feedbacks por tipo no painel do gerente e relatórios históricos com
+série mês a mês, comparação de notas e exportação em CSV e PDF (PRs \#21 e
+\#30). \\
 \hline
-Identidade visual do Sinuelo & Atendido de outra forma &
-A equipe optou por identidade própria do Echo. A escolha privilegiou a
-legibilidade do produto como plataforma, mas deixou de atender o pedido como
-foi feito. \\
+Identidade visual do Sinuelo & Atendido de outra forma, com a concordância do
+restaurante &
+A ata registrou a decisão de aplicar cor e logotipo do Sinuelo ao protótipo. A
+equipe reavaliou depois e optou por manter identidade própria do Echo,
+privilegiando a legibilidade do produto como plataforma, e o restaurante
+concordou com a mudança. \\
 \hline
 Múltiplos setores por usuário & Fora do escopo &
 Registrado como requisito de versão posterior, com a entidade de setor já
@@ -142,11 +149,6 @@ prevista no modelo de dados. \\
 \end{tabular}
 \fonteilust{Elaborado pelos autores a partir do registro de decisões do projeto.}
 \end{quadro}
-
-\pendente{Confirmar com a gerência do Sinuelo se a troca da identidade visual
-do restaurante pela identidade do Echo foi comunicada e aceita. É o único
-pedido da validação em que a equipe decidiu contra o cliente, e a seção 5
-provavelmente vai tocar nesse ponto.}
 
 \subsection{IMPLEMENTAÇÃO DA PLATAFORMA}
 
@@ -267,7 +269,7 @@ preenchimento.
 
 A Figura~\ref{fig:modelo-dados} apresenta o modelo de dados que chegou ao
 encerramento, gerado a partir do esquema do banco. A descrição de cada
-entidade e os valores das enumerações estão no Apêndice C.
+entidade e os valores das enumerações estão no Apêndice B.
 
 \begin{figure}[H]
 \caption{Modelo de dados da plataforma Echo}
@@ -381,7 +383,7 @@ papel de cadência que um método formal teria dado.
 A divisão do trabalho também não foi formalizada. Não houve atribuição de
 papéis fixos, com uma pessoa responsável pela API, outra pela interface e
 assim por diante; as tarefas eram assumidas conforme surgiam e conforme a
-disponibilidade de cada integrante no momento. Todos os seis participaram do
+disponibilidade de cada integrante no momento. Todos os cinco participaram do
 projeto e contribuíram em alguma frente, entre desenvolvimento, discussão de
 requisitos, verificação do que era entregue, documentação e preparação das
 apresentações. Essa informalidade teve o mérito de não travar o avanço em
@@ -391,9 +393,13 @@ distribuído, ponto que a seção 6 retoma.
 \subsection{QUALIDADE, SEGURANÇA, PUBLICAÇÃO E PROTEÇÃO DE DADOS}
 
 A verificação automatizada acompanhou a implementação em vez de encerrá-la. No
-fechamento, o projeto tinha 46 arquivos de teste e 543 casos declarados: 380
-na API e 163 na interface de usuário. O número é um piso, porque cerca de
-vinte blocos são parametrizados e cada um gera vários casos na execução.
+fechamento, o projeto tinha 46 arquivos de teste e 543 casos declarados no
+código: 380 na API e 163 na interface de usuário. Declarado não é o mesmo que
+executado, porque cerca de vinte blocos são parametrizados e cada um gera
+vários casos: na execução da suíte em 3 de novembro de 2026 rodaram 723 casos,
+sendo 479 na API e 244 na interface. Os dois números aparecem neste relatório
+com o rótulo que lhes cabe, já que o primeiro se conta lendo o código e o
+segundo só se obtém rodando a suíte.
 
 Os testes da API rodam contra um banco PostgreSQL real, descartável, em porta
 separada do banco de desenvolvimento, com as migrações aplicadas pela própria
@@ -415,11 +421,14 @@ acusava. Dezenove foram acusadas. A exceção documentada é a remoção de espa
 em volta do e-mail, que o navegador já faz no próprio campo. Esse exercício
 diz mais sobre a utilidade da suíte do que qualquer percentual de cobertura.
 
-\pendente{Informar se existe plano de testes formal fora do repositório e se
-houve teste de aceitação com a gerência do Sinuelo. O projeto tem testes de
-unidade e de integração, mas nenhum documento de plano e nenhum teste de
-aceitação identificado. Se não houve, declarar a lacuna: é o ponto mais
-visível a cobrar numa banca.}
+Duas lacunas desta frente ficam declaradas. A equipe não manteve um documento
+formal de plano de testes: a estratégia existe no código e na configuração da
+integração contínua, não em texto aprovado. E não houve teste de aceitação
+formal com a gerência do restaurante, com roteiro de cenários e critério
+explícito de aprovação. O que houve foi o uso da plataforma pelo restaurante
+em caráter de teste, suficiente para confirmar que o sistema funciona, mas
+insuficiente para registrar aceite. Num projeto com parceiro externo, esse é o
+documento que faltou.
 
 A integração contínua roda em duas tarefas a cada PR e a cada atualização do
 ramo principal: uma verifica tipos e executa os testes da API contra um
@@ -442,18 +451,16 @@ segurança, tratada no conjunto de alterações descrito adiante.
 
 A plataforma está publicada e em operação. A interface de usuário responde em
 \url{https://echo-ten-pied.vercel.app}, a API em
-\url{https://echo-api-0fu2.onrender.com} e o banco PostgreSQL está no Neon, os
-três em plano gratuito.
+\url{https://echo-api-0fu2.onrender.com} e o banco PostgreSQL está no projeto
+\texttt{echo-db}, no Neon, os três em plano gratuito.
 
-A API expõe uma rota própria de verificação de saúde, que em consulta de 26 de
-novembro de 2026 respondeu com situação normal e identificação do serviço. A
-página pública de privacidade busca na API os prazos de retenção que exibe, em
-vez de trazê-los fixos na tela: alterar a configuração altera o que o cliente
-lê. Na mesma consulta, a página carregou os prazos vindos do banco, o que
-confirma a integração entre interface, API e banco no ambiente publicado.
-
-\pendente{Registrar o nome do projeto no Neon, que é o único dos três serviços
-cujo identificador não aparece nos arquivos nem no ambiente publicado.}
+A API expõe uma rota própria de verificação de saúde, que em consultas de 26 de
+novembro e 2 de dezembro de 2026 respondeu com situação normal e identificação
+do serviço. A página pública de privacidade busca na API os prazos de retenção
+que exibe, em vez de trazê-los fixos na tela: alterar a configuração altera o
+que o cliente lê. Nas mesmas consultas, a página carregou os prazos vindos do
+banco, o que confirma a integração entre interface, API e banco no ambiente
+publicado.
 
 A ordem da publicação importa, porque a interface de usuário precisa da URL da
 API para ser construída e a API precisa da URL da interface para gerar os QR
@@ -484,15 +491,31 @@ anonimizar, não apagar. Excluir a manifestação removeria os números dos
 painéis e distorceria a série histórica do restaurante; apagar apenas o que
 identifica a pessoa preserva a utilidade do dado e cumpre a finalidade.
 
-Os prazos são parametrizáveis pelo administrador. O padrão do sistema é de 90
-dias para o contato, 365 para o comentário e 90 para as notificações; o
-ambiente publicado, consultado em 26 de novembro de 2026, opera com 365 dias
-tanto para o contato quanto para o comentário.
+Os prazos são parametrizáveis pelo administrador. O padrão do sistema, definido
+pela equipe em outubro de 2026, é de 90 dias para o contato, 365 para o
+comentário e 90 para as notificações. O ambiente publicado operou por engano
+com 365 dias para o contato entre 25 de outubro e 2 de dezembro de 2026, quando
+a configuração foi corrigida para o prazo decidido; a alteração ficou
+registrada no log de atividades e nenhum contato venceu em razão dela, porque
+os poucos registros com contato na base são recentes. Em consulta de 2 de
+dezembro de 2026, o ambiente publicado opera com 90 dias para o contato e 365
+para o comentário, e é isso que a página pública de privacidade exibe.
 
-\pendente{Informar se esses prazos foram validados com a gerência do Sinuelo
-ou com quem responde pelo jurídico do restaurante. O projeto registra essa
-validação como pendente, e ela é o que transforma um número escolhido pela
-equipe em prazo acordado com o responsável pelo tratamento dos dados.}
+Esses prazos, porém, são decisão da equipe, e não acordo com o parceiro: o
+restaurante não os validou, e a consulta a quem responde pelo tratamento de
+dados do estabelecimento ficou pendente. Enquanto isso não ocorrer, o número é
+tecnicamente defensável e juridicamente não pactuado, e é assim que deve ser
+lido.
+
+Uma segunda observação de conformidade precisa constar. O banco de dados está
+hospedado na região \texttt{us-west-2}, nos Estados Unidos. Isso configura
+transferência internacional de dados pessoais, matéria dos artigos 33 a 36 da
+Lei nº 13.709/2018 (BRASIL, 2018a), e o projeto não tratou do tema: não há
+cláusula contratual específica, avaliação de adequação do país de destino nem
+menção à transferência na página de privacidade apresentada ao cliente. A
+escolha da região decorreu do plano gratuito do serviço, e a correção, antes da
+operação com cliente real, é migrar o banco para região no Brasil ou
+documentar a transferência conforme a lei.
 
 A rotina de retenção roda ao iniciar a aplicação e de hora em hora, no máximo
 uma vez por dia, é idempotente e resiste a execução concorrente. Ela registra
@@ -592,18 +615,27 @@ envio de resposta ao cliente e teto horário de e-mails.
 A resposta de excesso informa em quantos segundos a nova tentativa será
 aceita, e a interface traduz isso em mensagem para o usuário.
 
-É preciso registrar o que ficou aberto, porque isso também faz parte do
-resultado. Os cabeçalhos de segurança da interface de usuário não foram
-configurados na plataforma de publicação, e o token de sessão é legível por
-JavaScript, de modo que a política de conteúdo é justamente o que limitaria o
-estrago de um ataque de script. As senhas padrão das contas de demonstração
-permaneciam em aberto num repositório público. Segundo fator de autenticação e
-regras de complexidade de senha ficaram fora do escopo por decisão explícita.
+Dois itens que o recorte de 3 de novembro registrava como pendentes foram
+resolvidos depois dele, em 2 de dezembro de 2026, e cabe dizê-lo. Os
+cabeçalhos de segurança da interface de usuário foram configurados na
+plataforma de publicação, com política de conteúdo, bloqueio de enquadramento
+em moldura, recusa de adivinhação de tipo de arquivo, política de referência e
+restrição de permissões do navegador; e a dependência de roteamento da
+interface foi atualizada, encerrando o alerta que pesava sobre ela. A
+verificação dos cinco cabeçalhos no endereço publicado foi feita no mesmo dia.
 
-\pendente{Atualizar o parágrafo anterior com o estado na data da entrega: as
-senhas padrão foram trocadas em produção? Os cabeçalhos de segurança da
-interface de usuário foram configurados? A dependência de roteamento foi
-atualizada? A verificação final da confiança em intermediário, com celular em
-rede móvel, foi feita? Os trinta registros de demonstração foram limpos antes
-de qualquer uso real? Se algum item seguir aberto, declarar: lacuna declarada
-é aceitável, lacuna escondida não.}
+É preciso registrar, porém, o que segue aberto, porque isso também faz parte do
+resultado. As senhas padrão das três contas de demonstração não foram
+trocadas, e estão documentadas em repositório público: a tela de troca existe
+desde o encerramento do ciclo, mas a troca efetiva é passo obrigatório antes de
+qualquer uso real, e não foi dado. A verificação final da confiança em
+intermediário de rede, que exigiria testar o limite de requisições a partir de
+um celular em rede móvel, não foi realizada. Os registros de demonstração
+permanecem na base publicada e precisam ser removidos antes da entrada em
+operação. Segundo fator de autenticação e regras de complexidade de senha
+ficaram fora do escopo por decisão explícita.
+
+Esses três itens em aberto não são defeitos do que foi construído: são passos
+de preparação para a operação real, prevista para janeiro de 2027, e estão aqui
+declarados para que o estado do sistema no encerramento deste relatório fique
+sem ambiguidade.

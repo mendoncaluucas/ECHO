@@ -1,30 +1,88 @@
 % ============================================================================
 % 2 DESCRIÇÃO DO PÚBLICO BENEFICIADO PELAS AÇÕES DE EXTENSÃO
-% Escrito a partir do que o repositório do projeto sustenta. Porte, número de
-% funcionários, nome do responsável, endereço e fluxo de clientes não constam
-% em nenhum arquivo do projeto e estão marcados como pendência.
+%
+% Caracterização do Sinuelo a partir das respostas do parceiro (dez./2026), do
+% Relatório Final do PAC anterior (jul./2026) e do relatório de validação de
+% 17/06/2026. O formato de serviço (self-service, buffet, à la carte) não foi
+% informado pelo restaurante e, por isso, não é afirmado em lugar nenhum.
 % ============================================================================
 
 \section{DESCRIÇÃO DO PÚBLICO BENEFICIADO PELAS AÇÕES DE EXTENSÃO}
 
 O público beneficiado pelo projeto se organiza em dois níveis. O beneficiário
-direto é o Restaurante Sinuelo, em Araquari, no norte de Santa Catarina: a
-gerência, que passa a dispor de dado organizado para decidir, e a equipe
-operacional, que recebe e trata as manifestações.
+direto é o Restaurante Sinuelo, nome fantasia de Sinuelo Comércio e Indústria
+de Alimentos Ltda., instalado às margens da BR-101, no km 71, em Araquari, no
+norte de Santa Catarina. Beneficiam-se a gerência, que passa a dispor de dado
+organizado para decidir, e a equipe operacional, que recebe e trata as
+manifestações.
 
-O beneficiário indireto é o cliente que almoça ou janta no restaurante e que,
-até aqui, não tinha canal próprio para dizer o que achou.
+O beneficiário indireto é o cliente que come no restaurante e que, até aqui,
+não tinha canal próprio para dizer o que achou enquanto ainda estava lá.
 
-\pendente{Caracterizar o Sinuelo com os dados que só a equipe tem: razão
-social e nome fantasia, porte (ME, EPP ou médio), número de funcionários, tipo
-de serviço (self-service, à la carte, buffet), fluxo médio de clientes por dia
-e perfil predominante do público (trabalhadores da região, famílias, trânsito
-de rodovia). Onde o número exato não existir, descrever qualitativamente: é
-melhor escrever ``restaurante de pequeno porte, com movimento concentrado no
-almoço'' do que inventar uma cifra.}
+O estabelecimento é de grande movimento. O levantamento feito pela equipe na
+etapa anterior do projeto registra cerca de 150 colaboradores, distribuídos
+entre cozinha, atendimento, administração e coordenação de processos, e uma
+média aproximada de mil clientes por dia. A posição à beira de rodovia define o
+perfil de quem consome: viajantes e caminhoneiros de passagem pela BR-101,
+somados aos trabalhadores da região.
 
-\pendente{Informar o endereço e o bairro do estabelecimento e caracterizar o
-entorno em uma frase. Araquari é a única localização registrada no projeto.}
+Esse perfil não é um detalhe de contexto, e sim a razão de ser do desenho da
+solução. Cliente de rodovia é cliente que não volta: se a refeição decepciona,
+ele segue viagem e a gerência nunca fica sabendo, ou fica tarde demais, quando
+a insatisfação já virou avaliação pública. Daí as três decisões centrais do
+Echo, que a seção 4 detalha: avaliação sem aplicativo, sem cadastro e em menos
+de dois minutos; anonimato como padrão; e chegada imediata da manifestação a
+quem pode agir enquanto o cliente ainda está no salão.
+
+\subsection{COMO O PÚBLICO FOI ACESSADO}
+
+O contato com o restaurante foi aberto em março de 2026 por Lucas Rogério
+Mendonça, integrante da equipe e analista de tecnologia da informação do
+próprio Sinuelo. A condição dupla de estudante e profissional da casa explica
+tanto a escolha do parceiro quanto a facilidade de acesso à coordenação, e é
+também o que permitiu manter o diálogo ao longo de todo o projeto.
+
+A interlocução pelo lado do restaurante coube a Ariane Toneti Ribas dos
+Santos, coordenadora de processos, que acompanhou o projeto do contato inicial
+à avaliação final. O gerente administrativo, Valmir Inácio, participou da
+sessão de validação.
+
+Todo o relacionamento se deu de forma remota, sem visita presencial da equipe
+ao estabelecimento. O encontro formal de validação ocorreu em 17 de junho de
+2026, das 15h às 16h, por videoconferência, e está registrado em relatório
+próprio elaborado pela equipe, com participantes, objetivo, classificação de
+cada requisito apresentado e os ajustes solicitados. A avaliação final do
+projeto pelo parceiro foi coletada por formulário eletrônico em 2 de dezembro
+de 2026, e seus resultados estão na seção 5.
+
+O Restaurante Sinuelo autorizou o uso de seu nome e das informações sobre o
+estabelecimento neste relatório. A autorização foi dada verbalmente pela
+coordenação do restaurante ao integrante da equipe responsável pelo contato.
+
+\subsection{A SITUAÇÃO ANTES DO PROJETO}
+
+Antes do Echo, o restaurante não estava sem instrumento algum: usava um
+formulário eletrônico genérico para recolher a opinião dos clientes. O limite
+não era a ausência de ferramenta, e sim o que a ferramenta não fazia. Um
+formulário genérico recebe texto solto, não classifica por área nem por
+categoria, não avisa ninguém quando uma reclamação chega, não guarda quem
+tratou o quê nem em que situação está cada caso, não oferece caminho de
+resposta ao cliente e não tem política de descarte do que identifica a pessoa.
+
+O resultado prático foi descrito pela própria coordenação do restaurante no
+contato inicial: o problema não era descobrir que houve insatisfação, era
+descobrir a tempo. A reclamação chegava pela avaliação pública na internet,
+depois de o cliente já ter ido embora, quando nada mais podia ser feito por
+ele.
+
+É nesse espaço que a ação de extensão se justifica. O que o projeto entrega não
+é o primeiro canal de escuta do Sinuelo, e sim o primeiro canal capaz de
+transformar a escuta em tratativa: manifestação classificada por área e
+categoria, aviso imediato à equipe, situação e responsável registrados,
+resposta ao cliente que pediu retorno e prazo definido para descartar o que
+identifica quem avaliou.
+
+\subsection{QUEM É ATINGIDO DENTRO DO SISTEMA}
 
 A plataforma foi desenhada para quatro perfis de uso, e eles descrevem com
 precisão quem é atingido pelas ações do projeto. O cliente entra sem senha e
@@ -64,31 +122,25 @@ Codes, configurações e log de atividades. \\
 
 O sistema foi modelado para um único estabelecimento cadastrado, decisão
 tomada em função do próprio caso: o identificador do restaurante é opcional
-nas rotas da interface justamente porque existe apenas o Sinuelo.
+nas rotas da interface justamente porque existe apenas o Sinuelo. As áreas
+cadastradas na base publicada reproduzem a geografia do salão, com registros
+como ``Mesa 12'' e ``Salão'', e as categorias avaliáveis são três: higiene,
+atendimento e alimento.
 
-As áreas criadas na base de demonstração reproduzem a geografia do salão, com
-``Mesa 12'' e ``Salão'', e as categorias avaliáveis cadastradas são três:
-higiene, atendimento e alimento.
+\subsection{O ALCANCE EFETIVO ATÉ O FECHAMENTO}
 
-\pendente{Descrever como o público foi acessado: quem fez o contato inicial,
-em que data, quantas visitas presenciais houve, quantas pessoas do restaurante
-participaram de cada encontro e se há registro desses encontros (ata, fotos,
-mensagens, gravação). Informar também o nome e o cargo de quem acompanhou o
-projeto pelo lado do Sinuelo.}
+No fechamento deste relatório, a plataforma estava publicada, acessível pela
+internet e com todas as telas ligadas à base de dados, como descreve a seção
+4.3. O restaurante chegou a usá-la em caráter de teste.
 
-\pendente{Descrever o nível de maturidade digital da gestão antes do projeto:
-usavam planilha, caderno, algum sistema de gestão, nada? Esse ponto mede o
-alcance real da ação de extensão e não está registrado em nenhum arquivo do
-projeto.}
+O que não ocorreu até aqui foi a operação cotidiana no salão: os QR Codes não
+foram afixados nas mesas, e nenhuma avaliação de cliente real entrou no
+sistema. Os registros existentes na base publicada são de demonstração e de
+teste da própria equipe. O Sinuelo definiu janeiro de 2027 como início da
+operação.
 
-No fechamento deste relatório, a plataforma estava publicada e acessível pela
-internet, com as telas ligadas à base de dados, como descreve a seção 4.3. O
-que ainda não se confirmou é a operação cotidiana no salão, com QR Codes
-afixados nas mesas e avaliações de clientes reais alimentando os painéis da
-gerência.
-
-\pendente{Informar se a plataforma passou a ser usada no salão do Sinuelo e,
-em caso afirmativo, desde quando, quantos QR Codes foram afixados, por quantos
-dias e quantas avaliações reais entraram. Se ainda não foi usada em operação,
-dizer por quê. Esta informação define o que pode ser afirmado nas seções 5 e
-6.}
+Esse é o limite preciso do alcance obtido pela ação de extensão, e ele é
+declarado aqui para que as seções 5 e 6 sejam lidas à luz dele: o projeto
+entregou ao parceiro uma plataforma pronta e aceita, e o encontro com o
+beneficiário indireto, o cliente que avalia pela mesa, ainda está por
+acontecer.
