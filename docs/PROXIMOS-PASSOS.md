@@ -486,7 +486,20 @@ padrão (a suíte faz centenas de logins) e cada limite tem teste próprio que o
      `sessoesValidasDesde` no `User`, comparado com o horário do token no `requireAuth` (que já lê o
      usuário a cada requisição, então não custa uma consulta a mais). Migration
    - tela **"Trocar minha senha"** para os três papéis (a rota `PATCH /auth/senha` já existe)
-5. **Front**
+5. ~~**Front**~~ — **feito (05/11, PR aberto em 02/12)**, sem migration. `npm audit --omit=dev`
+   do front zerado: `react-router-dom` 7.18.5, `vite` 6.4.5, `vitest` 4.1.12 e `source-map-js`
+   1.2.2, todos com mais de duas semanas. O 7.18.4 escolhido em 05/11 ganhou dois alertas altos
+   até 02/12 (corrigidos no 7.18.5). Fica um alerta alto no `tar`, que só o
+   `@tailwindcss/vite` usa na instalação e não vai para o site: a correção é a versão 8, de dias
+   atrás e de outra versão principal; reavaliar ao atualizar o Tailwind. O `react-router` 7.13.0 fixado no
+   `package.json` saiu: ninguém o importava (o código usa o `react-router-dom`, que traz o dele), e
+   ele só mantinha uma segunda cópia, a vulnerável, instalada. A prévia da Vercel não serviu para
+   o teste tela a tela, como o plano previa: o CORS da API recusa a prévia. O teste foi local, com
+   o `dist` servido com os cabeçalhos do `vercel.json`. Ele pegou a fonte: o build embute pedaços
+   pequenos da Manrope no CSS como `data:`, e a CSP os recusava. O endereço da API está na CSP:
+   trocar a API exige trocar no `vercel.json` (ver `docs/DEPLOY.md`)
+
+   O plano original:
    - cabeçalhos na Vercel (`vercel.json`): CSP (scripts só do próprio site; conexões e imagens
      também da API; estilos inline liberados, que o React usa), `frame-ancestors 'none'`,
      `nosniff`, `Referrer-Policy`, `Permissions-Policy` (câmera e microfone desligados). Testar

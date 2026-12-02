@@ -134,6 +134,21 @@ apontando para o Neon (`npx prisma db seed` com a `DATABASE_URL` de produção n
 > é preciso **disparar um redeploy** depois de adicioná-la. Sem isso o bundle continua apontando
 > para `localhost:3333` e o login parece quebrado sem motivo aparente.
 
+### Cabeçalhos de segurança
+
+Ficam no `web/vercel.json` e valem para todo o site: política de conteúdo (CSP), `nosniff`,
+`X-Frame-Options`, `Referrer-Policy` e `Permissions-Policy`.
+
+> **O endereço da API está escrito na CSP**, em `connect-src` (os dados) e em `img-src` (a imagem
+> do QR). **Trocou a API de endereço, troque nos dois lugares** do `web/vercel.json`, além do
+> `VITE_API_URL`. Se esquecer, o navegador recusa em silêncio: o login diz que não conectou e a
+> tela de QR Codes fica sem imagem. O console do navegador mostra "violates the following Content
+> Security Policy directive".
+
+Para testar a CSP, a prévia da Vercel não serve: o `CORS_ORIGIN` da API só aceita o endereço de
+produção, e na prévia nenhuma tela recebe dados. O teste é localmente: `npm run build` e servir o
+`dist` com os mesmos cabeçalhos, com a API local no lugar da de produção.
+
 ### Deployment Protection
 
 Projeto novo na Vercel vem com **Vercel Authentication** ligada, o que redireciona todo visitante
@@ -152,6 +167,7 @@ Os *previews* podem continuar protegidos sem prejuízo.
 4. Login da gestão funciona
 5. Gerar um QR em `/qr-generator` e conferir que a URL exibida aponta para o domínio da Vercel — **não** para localhost
 6. Endereço inexistente mostra "Página não encontrada", não tela em branco
+7. A tela de QR Codes mostra as imagens, e o console do navegador não acusa bloqueio da CSP
 
 ---
 
